@@ -2,7 +2,7 @@
 
 # INTRODUCCIÓN
 
-_En Construcción_
+_TODO: Añadir cómo instalar librería u8g2lib_
 
 _(La siguiente información está extraído de [https://www.luisllamas.es/conectar-arduino-a-una-pantalla-oled-de-0-96/](https://www.luisllamas.es/conectar-arduino-a-una-pantalla-oled-de-0-96/))_
 
