@@ -1,9 +1,3 @@
-Al inicio de esta serie comentaba que el ESP32 tiene muchas características adicionales además del WiFi y el Bluetooth.
-
-La mejor forma de aprender acerca de ellas es ejecutando los ejemplos provistos por Espressif, igual que hicimos para ver las características de la WiFi y Bluetooth.
-
-A continuación veremos algunos ejemplos adicionales.
-
 # Simple Time
 
 Una de las características del ESP32 es su reloj interno (Real Time Clock o RTC). El ejemplo `SimpleTime`, que se encuentra el el submenú `ESP32/Time`, muestra como establecer la hora del reloj interno usando NTP (Network Time Protocol o Protocolo de Tiempo por Red) a través de Internet.
