@@ -1,5 +1,5 @@
 ![](https://github.com/pensactius/OledDisplay_SPI/blob/master/assets/OledDisplaySPI.jpeg)
-
+_En Construcción_
 
 # INTRODUCCIÓN
 
