@@ -5,7 +5,7 @@
   * <a href="Control-de-Motores-DC-con-el-Módulo-L298N">Control de Motores DC con el Módulo L298N</a>
 * Programación ESP8266 (NodeMCU y WeMos D1 Mini)
   * <a href="ESP8266-Introduccion">Introducción a ESP8266</a>
-  * <a href="ESP8266-E/S-Digital">ESP8266 E/S-Digital</a>
+  * <a href="ESP8266-Entradas-Salidas-Digitales">ESP8266 Entradas/Salidas Digitales</a>
 * Programación ESP32
   * <a href="ESP32-Introduccion">Introducción a ESP32</a>
   * <a href="Usando WiFi">Usando WiFi</a>
