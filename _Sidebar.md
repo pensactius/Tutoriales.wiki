@@ -1,6 +1,6 @@
 * Displays
   * <a href="Display-Oled-SPI-Intro">Display Oled SPI - Introducción (En construcción)</a>
-  * <a href="Display-Oled-SPI-Fuentes-y-simbolos">Display Oled SPI - Fuentes y símbolos/a>
+  * <a href="Display-Oled-SPI-Fuentes-y-simbolos">Display Oled SPI - Fuentes y símbolos</a>
 * Motores
   * <a href="Control-de-Motores-DC-con-el-Módulo-L298N">Control de Motores DC con el Módulo L298N</a>
 * Programación ESP8266 (NodeMCU y WeMos D1 Mini)
