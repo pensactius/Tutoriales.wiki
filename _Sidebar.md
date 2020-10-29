@@ -8,5 +8,5 @@
   * <a href="Obtener-la-hora-desde-Internet">Obtener la hora desde Internet</a>
 * Programación Blue Pill (STM32F103xx)
   * <a href="Blue-Pill-Introducción">Introducción a Blue Pill</a>
-* Programación con MicroPython (STM32F103xx)
+* Programación con MicroPython
   * <a href="Programación-ESP8266-con-MicroPython">Programación ESP8266 con MicroPython</a>
