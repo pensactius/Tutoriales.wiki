@@ -92,3 +92,42 @@ Resumiendo, usaremos el modo de 4-bit para comunicarnos con el LCD usando, por t
 Ahora, procedamos a conectar el LCD a Arduino. Conectaremos cuatro pines de datos del LCD (D4-D7) a los pines digitales de Ardino #5-2. El pin `E (Enable)` del LCD lo conectaremos al pin de Arduino #11 y el pin `RS` del LCD al pin 12
 
 ![](https://lastminuteengineers.com/wp-content/uploads/arduino/Arduino-Wiring-Fritzing-Connections-with-16x2-Character-LCD.png)
+
+Ya tenemos todo listo para empezar a programar nuestra pantalla LCD.
+
+# Código Arduino
+
+El código a continuación escribirá 'Hola Mundo!' por la pantalla del LCD. Prueba el programa y después lo veremos con más detalle.
+
+```C++
+// incluimos la librería del LCD
+#include <LiquidCrystal.h>
+
+// Creamos un objeto para controlar el LCD object. 
+// Orden de parámetros: (rs, enable, d4, d5, d6, d7)
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+void setup() 
+{
+    // establece el número de columnas, filas del LCD
+    lcd.begin(16, 2);
+
+    // Borra la pantalla del LCD 
+    lcd.clear();
+}
+
+void loop() 
+{
+    // Establece el cursor a la columna 3, línea 0
+    // (nota: línea 0 es la primera fila, ya que comienza a contar por la 0)
+    lcd.setCursor(3,0);
+    // Muestra un mensaje 
+    lcd.print("Hola Mundo!");
+
+    // Establece el cursor a la columna 3, línea 1
+    // (nota: línea 1 es la segunda fila, ya que comienza a contar por la 1)
+    lcd.setCursor(3, 1);
+    // Muestra mensaje 
+    lcd.print("-----------");   // 11 guiones
+}
+```
