@@ -34,7 +34,7 @@ Antes de adentrarnos en el código de ejemplo, veamos primero como se conectan e
 > Tratamos como programar los LCDs con estos módulos I2C en el tutorial [Display 16x2 Character LCD - Expansión I2C](Display-16x2-Character-LCD---Expansión-I2C)
 >
 
-![](https://lastminuteengineers.com/wp-content/uploads/arduino/16x2-Character-LCD-Display-Pinout.png)
+![](https://kutaybs.com/microcontrollers/img/16X2-LCD-PINS.PNG)
 
 * `GND o VSS` Se conecta al _ground_ de Arduino
 
