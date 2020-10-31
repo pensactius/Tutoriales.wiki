@@ -186,3 +186,15 @@ Despues establecemos el cursor a la tercera columna de la segunda fila usando, d
     // Muestra mensaje 
     lcd.print("===========");   // 11 guiones
 ```
+
+# Funciones útiles de la librería LiquidCrystal
+
+>
+> TODO!
+>
+
+# Generación de caracteres propios
+
+>
+> TODO!
+>
