@@ -38,7 +38,7 @@ Antes de adentrarnos en el código de ejemplo, veamos primero como se conectan e
 
 * `GND o VSS` Se conecta al _ground_ de Arduino
 
-* `VCC` Es la alimentación del LCD y necesita 5V. Puedes conectarlo a la salida de 5V de Arduino
+* `VCC o VDD` Es la alimentación del LCD y necesita 5V. Puedes conectarlo a la salida de 5V de Arduino
 
 * `Vo (Contraste LCD)` Controla el contraste y brillo del LCD. Usando un simple divisor de tensión con un potenciómetro, podemos ajustar el contraste manualmente.
 
