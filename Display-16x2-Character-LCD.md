@@ -31,8 +31,10 @@ Antes de adentrarnos en el código de ejemplo, veamos primero como se conectan e
 >
 > En esta sección veremos el conexionado y programación de los LCD de 16 pines. La ventaja de estas pantallas es que son muy comunes y el IDE de Arduino ya tiene una librería para programarlos directamente de forma fácil. El inconveniente es que usan muchos pines de nuestra placa, por eso existen alternativas que necesitan menos pines. Una solución es usar un módulo de expansión I2C con  lo que se reduce el conexionado a sólo cuatro cables.
 >
-> Si tu LCD tiene cuatro pines de conexión o usa un módulo I2C consulta el tutorial [Display 16x2 Character LCD - Expansión I2C](Display-16x2-Character-LCD---Expansión-I2C)
+> Si tu LCD tiene cuatro pines de conexión o usa un módulo I2C consulta el siguiente tutorial:
+> * [Display 16x2 Character LCD - Expansión I2C](Display-16x2-Character-LCD---Expansión-I2C)
 >
+> 
 
 ![](https://kutaybs.com/microcontrollers/img/16X2-LCD-PINS.PNG)
 
@@ -63,6 +65,7 @@ Ahora alimenta el LCD. Hay dos dos conexiones para alimentación diferenciadas; 
 >
 > La mayoría de LCDs tiene una resistencia interna que protege el LED de iluminación trasera. Si  tu LCD no incluye esta resistencia, deberás añadir una entre 5V y el pin 15.
 > Una resistencia de 220 Ohm suele ser un valor seguro.
+>
 >
 
 A continuación conecta el pin 3 del LCD, que controla el brillo y contraste de la pantalla. Para poder controlar gradualmente el contraste conectaremos un potenciómetro de 10K entre 5V y GND; conectando el pin central (_wiper_) del potenciómetro al pin 3 del LCD.
