@@ -36,7 +36,7 @@ Antes de adentrarnos en el código de ejemplo, veamos primero como se conectan e
 
 ![](https://lastminuteengineers.com/wp-content/uploads/arduino/16x2-Character-LCD-Display-Pinout.png)
 
-* `GND` Se conecta al _ground_ de Arduino
+* `GND o VSS` Se conecta al _ground_ de Arduino
 
 * `VCC` Es la alimentación del LCD y necesita 5V. Puedes conectarlo a la salida de 5V de Arduino
 
