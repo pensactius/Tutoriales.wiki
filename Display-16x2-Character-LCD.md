@@ -50,4 +50,4 @@ Antes de adentrarnos en el código de ejemplo, veamos primero como se conectan e
 
 * `D0-D7 (Bus de Datos)` Transportan los datos de 8 bits que enviamos a la pantalla. Por ejemplo, si queremos ver una 'A' mayúscula pondremos estos pines a 0100 0001 (correspondiente al código ASCII 65, que precisamente es la 'A').
 
-* 'A-C (Ánodo & Cátodo)` Normalmente se usan para controlar la luz trasera del LCD.
+* 'A-K (Ánodo & Cátodo)` Normalmente se usan para controlar la luz trasera del LCD.
