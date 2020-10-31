@@ -91,4 +91,4 @@ Resumiendo, usaremos el modo de 4-bit para comunicarnos con el LCD usando, por t
 
 Ahora, procedamos a conectar el LCD a Arduino. Conectaremos cuatro pines de datos del LCD (D4-D7) a los pines digitales de Ardino #5-2. El pin `E (Enable)` del LCD lo conectaremos al pin de Arduino #11 y el pin `RS` del LCD al pin 12
 
-https://lastminuteengineers.com/wp-content/uploads/arduino/Arduino-Wiring-Fritzing-Connections-with-16x2-Character-LCD.png
+![](https://lastminuteengineers.com/wp-content/uploads/arduino/Arduino-Wiring-Fritzing-Connections-with-16x2-Character-LCD.png)
