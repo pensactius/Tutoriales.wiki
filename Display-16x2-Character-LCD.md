@@ -137,8 +137,8 @@ void loop()
 Comenzamos incluyendo la librería _LiquidCrystal_. Esta es una librería que viene ya con el editor de Arduino, así que no hace falta instalar nada adicional. Puedes obtener más información sobre esta librería en la [documentación oficial de Arduino](https://www.arduino.cc/en/Reference/LiquidCrystal).
 
 ```C++
-// incluimos la librería del LCD
-#include <LiquidCrystal.h>
+    // incluimos la librería del LCD
+    #include <LiquidCrystal.h>
 ```
 
 A continuación creamos un objeto de tipo _LiquidCrystal_. Este objeto necesita que especifiquemos qué pines de Arduino están conectados al LCD. Si miramos [la documentación de Arduino](https://www.arduino.cc/en/Reference/LiquidCrystalConstructor) para construir un objeto de tipo LiquidCrystal, veremos que hay varias maneras de construir el objeto. 
@@ -146,9 +146,9 @@ A continuación creamos un objeto de tipo _LiquidCrystal_. Este objeto necesita 
 En conreto, en nuestro código usamos la versión que recibe 6 parámetros que indican, en este orden, los pines RS, Enable y los pines de datos d4, d5, d6, d7.
 
 ```C++
-// Creamos un objeto para controlar el LCD object. 
-// Orden de parámetros: (rs, enable, d4, d5, d6, d7)
-LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+    // Creamos un objeto para controlar el LCD object. 
+    // Orden de parámetros: (rs, enable, d4, d5, d6, d7)
+    LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
 ```
 
 Ahora que ya tenemos un objeto para controlar el LCD, podemos usar unos métodos especiales (es decir, funciones propias del objeto) que son específicas para el LCD.
