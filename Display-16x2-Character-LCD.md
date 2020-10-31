@@ -128,7 +128,7 @@ void loop()
     // (nota: línea 1 es la segunda fila, ya que comienza a contar por la 1)
     lcd.setCursor(2, 1);
     // Muestra mensaje 
-    lcd.print("-----------");   // 11 guiones
+    lcd.print("===========");   // 11 guiones
 }
 ```
 
@@ -184,5 +184,5 @@ Despues establecemos el cursor a la tercera columna de la segunda fila usando, d
     // (nota: línea 1 es la segunda fila, ya que comienza a contar por la 1)
     lcd.setCursor(2, 1);
     // Muestra mensaje 
-    lcd.print("-----------");   // 11 guiones
+    lcd.print("===========");   // 11 guiones
 ```
