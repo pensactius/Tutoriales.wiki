@@ -51,3 +51,42 @@ Antes de adentrarnos en el código de ejemplo, veamos primero como se conectan e
 * `D0-D7 (Bus de Datos)` Transportan los datos de 8 bits que enviamos a la pantalla. Por ejemplo, si queremos ver una 'A' mayúscula pondremos estos pines a 0100 0001 (correspondiente al código ASCII 65, que precisamente es la 'A').
 
 * 'A-K (Ánodo & Cátodo)` Normalmente se usan para controlar la luz trasera del LCD.
+
+# Prueba del LCD
+
+Pasemos a cosas más interesantes. Vamos a probar el LCD, todavía sin programar nada.
+
+Primero, conecta los 5V y GND de Arduino a los railes de alimentación de la protoboard y _enchufa_ el LCD a la protoboard.
+
+Ahora alimenta el LCD. Hay dos dos conexiones para alimentación diferenciadas; la primera -pin 1 y pin 2- para el LCD en sí mismo y la otra -pin 15 y pin 16- para la iluminación trasera del LCD. Conecta los pines 1 y 16 del LCD a GND y los pines 2 y 15 del LCD a 5V.
+
+>
+> La mayoría de LCDs tiene una resistencia interna que protege el LED de iluminación trasera. Si  tu LCD no incluye esta resistencia, deberás añadir una entre 5V y el pin 15.
+> Una resistencia de 220 Ohm suele ser un valor seguro.
+>
+
+A continuación conecta el pin 3 del LCD, que controla el brillo y contraste de la pantalla. Para poder controlar gradualmente el contraste conectaremos un potenciómetro de 10K entre 5V y GND; conectando el pin central (_wiper_) del potenciómetro al pin 3 del LCD.
+
+![](https://lastminuteengineers.com/wp-content/uploads/arduino/Testing-16x2-Character-LCD-Contrast-By-Turning-Potentiometer.gif)
+
+¡Listo! Ahora alimenta la placa Arduino (conéctalo p.ej. al USB del ordenador) y verás el LCD encenderse. A medida que rotes el potenciómetro, deberías notar como la fila de rectángulos del LCD desaparece. Si esto sucede, ¡enhorabuena! El LCD funciona correctamente.
+
+# Conexión - Conectar el LCD de 16x2 Caracteres a Arduino UNO
+
+Antes de cargar el programa y enviar datos a la pantalla, veamos cómo conectarla a Arduino.
+
+El LCD tiene un monton de pines (16 en total) que mostraremos como conectar. La buena noticia es que no hace falta conectar todos los pines.
+
+Sabemos que hay 8 líneas de datos que transportan los datos a la pantalla. Pero el HD44780 está diseñado para poder comunicarse con el LCD usando sólo 4 pines de datos (modo 4-bits) en lugar de 8 (modo 8-bits). Esto nos ahorra 4 pines.
+
+>
+> Diferencia entre el modo 4-bit y el modo 8-bit
+>
+> Es más rápido usar el modo 8-bit ya que tarda la mitad de tiempo en enviar los datos. Esto es así porque en el modo 8-bit se envía el dato de una sola vez. En cambio, en el modo de 4-bit, hay que dividir el envío de datos en dos mitades (2 _nibbles_), se envía primero los 4 bits superiores y luego, en una segunda operación, se envían los 4 bits restantes.
+>
+> Por tanto, hay un compromiso entre velocidad y pines utilizados: 4-bit usa menos pines, pero es más lento, 8-bit usa más pines pero es más rápido.
+>
+
+Resumiendo, usaremos el modo de 4-bit para comunicarnos con el LCD usando, por tanto, 6 pines: `RS`, `EN`, `D7`, `D6`, `D5`, `D4`.
+
+Ahora, procedamos a conectar el LCD a Arduino. Conectaremos cuatro pines de datos del LCD (D4-D7) a los pines digitales de Ardino #5-2. El pin `E (Enable)` del LCD lo conectaremos al pin de Arduino #11 y el pin `RS` del LCD al pin 12
