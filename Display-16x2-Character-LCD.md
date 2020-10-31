@@ -177,4 +177,12 @@ A continuación el método **`print()`** se usa para mostrar el mensaje "Hola Mu
     lcd.print("Hola Mundo!");
 ```
 
-Despues establecemos el cursor a la tercera columna de la segunda fila usando, de nuevo, el método **`setCursor`**. Finalmente escribimos por pantalla unos '=' a modo de simular un efecto de subrayado.
+Despues establecemos el cursor a la tercera columna de la segunda fila usando, de nuevo, el método **`setCursor()`**. Finalmente escribimos por pantalla unos '=' a modo de simular un efecto de subrayado.
+
+```C++
+    // Establece el cursor a la columna 3, línea 1
+    // (nota: línea 1 es la segunda fila, ya que comienza a contar por la 1)
+    lcd.setCursor(2, 1);
+    // Muestra mensaje 
+    lcd.print("-----------");   // 11 guiones
+```
