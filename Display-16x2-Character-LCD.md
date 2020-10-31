@@ -32,7 +32,8 @@ Antes de adentrarnos en el código de ejemplo, veamos primero como se conectan e
 > En esta sección veremos el conexionado y programación de los LCD de 16 pines. La ventaja de estas pantallas es que son muy comunes y el IDE de Arduino ya tiene una librería para programarlos directamente de forma fácil. El inconveniente es que usan muchos pines de nuestra placa, por eso existen alternativas que necesitan menos pines. Una solución es usar un módulo de expansión I2C con  lo que se reduce el conexionado a sólo cuatro cables.
 >
 > Si tu LCD tiene cuatro pines de conexión o usa un módulo I2C consulta el siguiente tutorial:
-> * [Display 16x2 Character LCD - Expansión I2C](Display-16x2-Character-LCD---Expansión-I2C)
+>
+> * [Display 16x2 Character LCD Expansión I2C](Display-16x2-Character-LCD-Expansión-I2C)
 >
 > 
 
