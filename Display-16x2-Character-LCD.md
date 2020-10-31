@@ -164,3 +164,17 @@ El segundo método que usamos es **`clear()`**. Este método limpia la pantalla 
     // Borra la pantalla del LCD 
     lcd.clear();
 ```
+
+en la función _loop()_ usamos el método **`setCursor()`** para posicionar el cursor en la columna 3, fila 0. El _cursor_ le indica al LCD dónde debe escribir el siguiente caracter. De esta forma indicamos que queremos que el cursor esté situado en el tercer cuadradito de la primera fila. 
+
+A continuación el método **`print()`** se usa para mostrar el mensaje "Hola Mundo!" a partir de la posición del cursor establecida antes con _setCursor()_.
+
+```C++
+    // Establece el cursor a la columna 3, línea 0
+    // (nota: línea 0 es la primera fila, ya que comienza a contar por la 0)
+    lcd.setCursor(2,0);
+    // Muestra un mensaje 
+    lcd.print("Hola Mundo!");
+```
+
+Despues establecemos el cursor a la tercera columna de la segunda fila usando, de nuevo, el método **`setCursor`**. Finalmente escribimos por pantalla unos '=' a modo de simular un efecto de subrayado.
