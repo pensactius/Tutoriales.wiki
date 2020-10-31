@@ -120,13 +120,13 @@ void loop()
 {
     // Establece el cursor a la columna 3, línea 0
     // (nota: línea 0 es la primera fila, ya que comienza a contar por la 0)
-    lcd.setCursor(3,0);
+    lcd.setCursor(2,0);
     // Muestra un mensaje 
     lcd.print("Hola Mundo!");
 
     // Establece el cursor a la columna 3, línea 1
     // (nota: línea 1 es la segunda fila, ya que comienza a contar por la 1)
-    lcd.setCursor(3, 1);
+    lcd.setCursor(2, 1);
     // Muestra mensaje 
     lcd.print("-----------");   // 11 guiones
 }
