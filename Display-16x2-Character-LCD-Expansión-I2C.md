@@ -169,7 +169,7 @@ La libería hd44780 puede instalarse directamente desde el _Gestor de Librerías
 * Abre el IDE Arduino. Asegúrate de usar la versión 1.8 o superior.
 * Haz clic en el menú _Programa_ en la barra superior del menú.
 * Haz clic en el submenú _Incluir Librería / Administrar Bibliotecas_. Se abrirá el cuadro de diálogo _Gestor de Librerías_.
-* En el cuadro de texto _Filtre su búsqueda_ introduce el texto _hd44780 bill perry_.
+* En el cuadro de texto _Filtre su búsqueda_ introduce el texto `hd44780 bill perry`.
 * Encontrarás la librería _hd44780 by Bill Perry_. A fecha de estas líneas la última versión es la 1.3.1. Haz clic en `Instalar`.
 * Cuando termine de instalarse haz clic en el botón Cerrar.
 
