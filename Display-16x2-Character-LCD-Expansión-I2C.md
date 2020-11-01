@@ -158,7 +158,7 @@ Yo no la recomiendo por varios motivos:
 
 Por estos motivos no utilizo esta librería y por tanto no voy a dedicar más líneas.
 
-# Librería HD4780
+# Librería hd44780
 
 La librería que utilizo yo en mis proyectos para controlar LCDs con el módulo de expansión I2C es la [hd44780 de Bill Perry](https://github.com/duinoWitchery/hd44780). Es un poco más complicada de usar, pero es más fiable y recibe actualizaciones más frecuentes (a fecha de estas líneas la última actualización es de Agosto de 2020).
 
