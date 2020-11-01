@@ -172,3 +172,67 @@ La libería hd44780 puede instalarse directamente desde el _Gestor de Librerías
 * En el cuadro de texto _Filtre su búsqueda_ introduce el texto _hd44780 bill perry_.
 * Encontrarás la librería _hd44780 by Bill Perry_. A fecha de estas líneas la última versión es la 1.3.1. Haz clic en `Instalar`.
 * Cuando termine de instalarse haz clic en el botón Cerrar.
+
+# Código Arduino
+
+La librería _hd44780_ se ha diseñado para ser compatible con la _API_ de _LiquidCrystal_. Eso significa que la mayoría de funciones se usan exactamente igual. Lo que cambiará es la forma de crear el objeto para controlar el LCD y las _cabeceras_ (ficheros include) a incluir.
+
+Vamos a ver el programa que realizamos en el anterior tutorial []() usando la librería _hd44780_. 
+El código a escribe 'Hola Mundo!' por la pantalla del LCD. Sólo explicaré los detalles para usar la librería pues el resto es exactamente igual que el ejemplo anterior.
+
+```C++
+// incluimos las librerías necesarias para usar el módulo de expansión I2C
+#include <Wire.h>
+#include <hd44780.h>                        // cabecera principal hd44780
+#include <hd44780ioClass/hd44780_I2Cexp.h>  // cabecera para el módulo de expansión I2C
+
+// Creamos un objeto para controlar el LCD
+// No necesita ningún parámetro. La librería intenta auto-configurar el módulo I2C y 
+// busca su dirección automáticamente.
+hd44780_I2Cexp lcd;
+
+void setup() 
+{
+    // inicializa el LCD con el número de columnas y filas:
+    // begin() devuelve un estado que se puede usar para determinar si la inicialización
+    // ha fallado.
+    //
+    // mirar el estado devuelto por begin() es opcional, pero es recomendable al usar
+    // el módulo de expansión I2C para comprobar si ha habido algún problema, como que
+    // no se haya detectado el módulo, o no se ha encontrado la dirección I2C.
+    //
+    int status;
+
+    status = lcd.begin(16, 2);
+    if (status != 0)    // resultado diferente de cero significa error
+    {
+        // hd44780 tiene una rutina fatalError que parpadea un led, si es posible.
+        // Si llegamos a este punto significa que begin() ha fallado. 
+        // Hacemos parpadear el LED interno de la placa con un código de error si
+        // es posible
+        hd44780::fatalError(status);    // Ya no vuelve, se queda aquí
+    }
+
+    // Inicialización exitosa, la iluminación trasera debería estar encendida ahora
+    //
+    // ---- A partir de aquí el código es idéntico a LiquidCrystal -----
+    //
+    // Borra la pantalla del LCD 
+    lcd.clear();
+}
+
+void loop() 
+{
+    // Establece el cursor a la columna 3, línea 0
+    // (nota: línea 0 es la primera fila, ya que comienza a contar por la 0)
+    lcd.setCursor(2,0);
+    // Muestra un mensaje 
+    lcd.print("Hola Mundo!");
+
+    // Establece el cursor a la columna 3, línea 1
+    // (nota: línea 1 es la segunda fila, ya que comienza a contar por la 1)
+    lcd.setCursor(2, 1);
+    // Muestra mensaje 
+    lcd.print("===========");   // 11 guiones
+}
+```
