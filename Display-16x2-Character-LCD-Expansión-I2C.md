@@ -40,3 +40,135 @@ El dispositivo tiene además un conector de cuatro pines para el bus I2C. Hay ta
 
 La mayoría de estos dispositivos tienen tres _jumpers_ (puentes) o _pads_ para establecer la dirección I2C. De esta forma se puede cambiar la dirección si hay varios dispositivos en conflicto conectados al mismo bus I2C.
 
+# Conexión con Arduino
+
+Arduino UNO (o cualquier Arduino basado en ATmega328P como Arduino Nano) utiliza dos de los pines analógivos como conexión I2C. `A4 ` se usa como `SDA` mientras que `A5` se usa como `SCL`.
+
+Algunas placas Arduino UNO (especialmente las Arduino UNO R3) tiene pines dedicados para I2C. En realidad están conectados internamente a A4 y A5 y suelen estar situadas en la parte superior de los 14 pines E/S digitales.
+
+El siguiente diagrama ilustra como conectar Arduino UNO a una pantalla LCD con el adaptador I2C (_extraído de [Eldontronics: Electronics Hobbyist](https://eldontronics.wordpress.com/2018/02/11/lcd-module-connection-to-arduino-board-with-without-an-i2c-module/)_). Se ilustra con un Arduino Nano, pero la conexión es idéntica para Arduino UNO.
+
+![](https://eldontronics.files.wordpress.com/2018/02/lcd1602_iic.png?w=723)
+
+![](https://eldontronics.files.wordpress.com/2018/02/lcd-and-i2c-connection.png)
+
+# Determinar la dirección I2C
+
+Como estamos usando un dispositivo I2C, debemos determinar la dirección de este. Carga el programa [I2C Scanner](https://playground.arduino.cc/Main/I2cScanner/) que puedes obtener de la web de Arduino.
+
+```C++
+ // --------------------------------------
+// i2c_scanner
+//
+// Version 1
+//    This program (or code that looks like it)
+//    can be found in many places.
+//    For example on the Arduino.cc forum.
+//    The original author is not know.
+// Version 2, Juni 2012, Using Arduino 1.0.1
+//     Adapted to be as simple as possible by Arduino.cc user Krodal
+// Version 3, Feb 26  2013
+//    V3 by louarnold
+// Version 4, March 3, 2013, Using Arduino 1.0.3
+//    by Arduino.cc user Krodal.
+//    Changes by louarnold removed.
+//    Scanning addresses changed from 0...127 to 1...119,
+//    according to the i2c scanner by Nick Gammon
+//    https://www.gammon.com.au/forum/?id=10896
+// Version 5, March 28, 2013
+//    As version 4, but address scans now to 127.
+//    A sensor seems to use address 120.
+// Version 6, November 27, 2015.
+//    Added waiting for the Leonardo serial communication.
+// 
+//
+// This sketch tests the standard 7-bit addresses
+// Devices with higher bit address might not be seen properly.
+//
+
+#include <Wire.h>
+
+
+void setup()
+{
+  Wire.begin();
+
+  Serial.begin(9600);
+  while (!Serial);             // Leonardo: wait for serial monitor
+  Serial.println("\nI2C Scanner");
+}
+
+
+void loop()
+{
+  byte error, address;
+  int nDevices;
+
+  Serial.println("Scanning...");
+
+  nDevices = 0;
+  for(address = 1; address < 127; address++ ) 
+  {
+    // The i2c_scanner uses the return value of
+    // the Write.endTransmisstion to see if
+    // a device did acknowledge to the address.
+    Wire.beginTransmission(address);
+    error = Wire.endTransmission();
+
+    if (error == 0)
+    {
+      Serial.print("I2C device found at address 0x");
+      if (address<16) 
+        Serial.print("0");
+      Serial.print(address,HEX);
+      Serial.println("  !");
+
+      nDevices++;
+    }
+    else if (error==4) 
+    {
+      Serial.print("Unknown error at address 0x");
+      if (address<16) 
+        Serial.print("0");
+      Serial.println(address,HEX);
+    }    
+  }
+  if (nDevices == 0)
+    Serial.println("No I2C devices found\n");
+  else
+    Serial.println("done\n");
+
+  delay(5000);           // wait 5 seconds for next scan
+}
+```
+
+Despues de cargar el programa abre el monitor serie de Arduino. Si el dispositivo es reconocido como I2C verás la dirección I2C de este. Toma nota de esta dirección para usarla en el ejemplo que veremos a continuación.
+
+# Librería NewLiquidCrystal (No la recomiendo)
+
+Si buscas información en Internet sobre cómo programar un LCD con el módulo I2C casi todas las páginas que encuentres utilizan la librería _NewLiquidCrystal_ de _fmalpartida_. 
+
+Yo no la recomiendo por varios motivos:
+
+* Enlaces obsoletos - En enlace de descarga en _bitbucket_ está roto. He encontrado una [descarga en github](https://github.com/fmalpartida/New-LiquidCrystal) que sí funciona.
+
+* Sin actualizaciones recientes - La última actualización data de 5 años o más
+
+* Problemas de compatibilidad - Con algunas pantallas LCD que he probado no me ha funcionado bien.
+
+Por estos motivos no utilizo esta librería y por tanto no voy a dedicar más líneas.
+
+# Librería HD4780
+
+La librería que utilizo yo en mis proyectos para controlar LCDs con el módulo de expansión I2C es la [hd44780 de Bill Perry](https://github.com/duinoWitchery/hd44780). Es un poco más complicada de usar, pero es más fiable y recibe actualizaciones más frecuentes (a fecha de estas líneas la última actualización es de Agosto de 2020).
+
+## Instalación
+
+La libería hd44780 puede instalarse directamente desde el _Gestor de Librerías_ de Arduino.
+
+* Abre el IDE Arduino. Asegúrate de usar la versión 1.8 o superior.
+* Haz clic en el menú _Programa_ en la barra superior del menú.
+* Haz clic en el submenú _Incluir Librería / Administrar Bibliotecas_. Se abrirá el cuadro de diálogo _Gestor de Librerías_.
+* En el cuadro de texto _Filtre su búsqueda_ introduce el texto _hd44780 bill perry_.
+* Encontrarás la librería _hd44780 by Bill Perry_. A fecha de estas líneas la última versión es la 1.3.1. Haz clic en `Instalar`.
+* Cuando termine de instalarse haz clic en el botón Cerrar.
