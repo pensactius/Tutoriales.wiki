@@ -34,7 +34,7 @@ Cada dispositivo I2C tiene una dirección única que lo identifica del resto de 
 
 ![](https://lh3.googleusercontent.com/proxy/pWd0TyhkgPmCXuBHduUgBhij1aZqRxBP9gmiJlehd5hy4b40tcKOBITGZTwySLo-a2zbfXgHoJsXM7loGLqCeXgM5H-T4Y7h8jymLEEIr09FsqmM5MCP_jjnkcBi54DJ8Sbs621yn51_eXDVJUvwOh0)
 
-El adaptador I2C para el LCD es una pequeña placa soldada a 16 pines macho. La idea es conectar (soldar) estos pines directamente a los 16 pines del LCD.
+El adaptador I2C para el LCD es una pequeña placa soldada a 16 pines macho. La mayoría de estas placas se basan el el chip PCF8574T. Si realizas [una búsqueda en Aliexpress](https://es.aliexpress.com/wholesale?catId=0&initiative_id=SB_20201101013508&isPremium=y&SearchText=pcf8574T+lcd) con las palabras `pcf8574T lcd` encontrarás una gran variedad de estos módulos y LCDs con el módulo ya incorporado. La idea es conectar (soldar) estos pines directamente a los 16 pines del LCD.
 
 El dispositivo tiene además un conector de cuatro pines para el bus I2C. Hay también un potenciómetro pequeño en la placa que permite controlar el brillo de la pantalla del LCD.
 
