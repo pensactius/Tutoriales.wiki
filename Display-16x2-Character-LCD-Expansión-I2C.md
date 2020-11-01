@@ -57,7 +57,7 @@ El siguiente diagrama ilustra como conectar Arduino UNO a una pantalla LCD con e
 Como estamos usando un dispositivo I2C, debemos determinar la dirección de este. Carga el programa [I2C Scanner](https://playground.arduino.cc/Main/I2cScanner/) que puedes obtener de la web de Arduino.
 
 ```C++
- // --------------------------------------
+// --------------------------------------
 // i2c_scanner
 //
 // Version 1
