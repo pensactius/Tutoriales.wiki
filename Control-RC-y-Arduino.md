@@ -37,7 +37,7 @@ Una emisora RC típica tiene varias _superfícies de control_, como ruedas o joy
 
 Vamos a realizar una conexión simple, de momento, para ver el tipo de señal que recibimos _en crudo_ desde la emisora. En la figura se muestra un receptor de seis canales, pero sólamente vamos a usar tres por ahora. Esto significa que necesitamos tres pines digitales para leer la entrada de cada canal, así como 5V para alimentar el receptor. El diagrama siguiente muestra la conexión a realizar:
 
-[](https://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/RCReceivers/RC_Rec_bb.jpg)
+![](https://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/RCReceivers/RC_Rec_bb.jpg)
 
 El programa de Arduino leerá directamente la señal que viene del receptor. El _lenguaje_ de la emisora es, en realidad, el típico PWM usado para controlar el movimiento de un servo. Arduino tiene una función para leer este tipo de pulsos y devolver la longitud de estos en milisegundos. Esta función se llama `pulseIn()`. Veamos un simple ejemplo que muestra la señal recibida por cada canal desde el receptor:
 
