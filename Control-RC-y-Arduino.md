@@ -100,7 +100,7 @@ Hemos usado la versión de tres argumentos para reducir el tiempo de espera entr
 
 > **OBERVACIÓN**
 >
-> En mi caso, he tenido que aumentar el tiempo de espera; ya que sino no recibía bien los valores del tercer canal. He cambiado las siguientes líneas:
+> En mi caso, he tenido que aumentar el tiempo de espera; ya que no recibía bien los valores del tercer canal. He cambiado las siguientes líneas:
 
 ```C++
   ch1 = pulseIn(5, HIGH, 25000); // Read the pulse width of 
