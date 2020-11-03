@@ -88,10 +88,9 @@ void loop() {
 
 Si consultas la [documentación oficial](https://www.arduino.cc/reference/en/language/functions/advanced-io/pulsein/) de la función `pulseIn()` verás que hay dos modos de usarla: con dos o tres argumentos:
 
-**`Sintaxis`**
+   **`pulseIn(pin, value)`**
 
-`  pulseIn(pin, value)
-   pulseIn(pin, value, timeout)`
+   **`pulseIn(pin, value, timeout)`**
 
   * **`pin`** - Pin de la placa desde el cuál leer el pulse.
   * **`value`** - Tipo de pulso a leer HIGH o LOW.
