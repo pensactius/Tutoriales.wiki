@@ -43,24 +43,26 @@ El programa de Arduino leerá directamente la señal que viene del receptor. El 
 
 ```C++
 /*
- RC PulseIn Serial Read out
- By: Nick Poole
- SparkFun Electronics
- Date: 5
- License: CC-BY SA 3.0 - Creative commons share-alike 3.0
- use this code however you'd like, just keep this license and
- attribute. Let me know if you make hugely, awesome, great changes.
- */
- 
+  RC PulseIn Serial Read out
+  By: Nick Poole
+  SparkFun Electronics
+  Date: 5
+  License: CC-BY SA 3.0 - Creative commons share-alike 3.0
+  use this code however you'd like, just keep this license and
+  attribute. Let me know if you make hugely, awesome, great changes.
+
+  Modificado por: Andrés Mata
+*/
+
 int ch1; // Here's where we'll keep our channel values
 int ch2;
 int ch3;
 
 void setup() {
 
-  pinMode(5, INPUT); // Set our input pins as such
-  pinMode(6, INPUT);
-  pinMode(7, INPUT);
+  pinMode(2, INPUT); // Set our input pins as such
+  pinMode(3, INPUT);
+  pinMode(4, INPUT);
 
   Serial.begin(9600); // Pour a bowl of Serial
 
@@ -68,21 +70,21 @@ void setup() {
 
 void loop() {
 
-  ch1 = pulseIn(5, HIGH, 25000); // Read the pulse width of 
-  ch2 = pulseIn(6, HIGH, 25000); // each channel
-  ch3 = pulseIn(7, HIGH, 25000);
+  ch1 = pulseIn(2, HIGH, 50000); // Read the pulse width of
+  ch2 = pulseIn(3, HIGH, 50000); // each channel
+  ch3 = pulseIn(4, HIGH, 50000);
 
-  Serial.print("Channel 1:"); // Print the value of 
-  Serial.println(ch1);        // each channel
+  Serial.print("Channel 1: ");   // Print the value of
+  Serial.print(ch1);             // each channel
 
-  Serial.print("Channel 2:");
-  Serial.println(ch2);
+  Serial.print(" Channel 2: ");
+  Serial.print(ch2);
 
-  Serial.print("Channel 3:");
+  Serial.print(" Channel 3: ");
   Serial.println(ch3);
 
-  delay(100); // I put this here just to make the terminal 
-              // window happier
+  delay(100); // I put this here just to make the terminal
+  // window happier
 }
 ```
 
