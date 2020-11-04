@@ -70,9 +70,9 @@ void setup() {
 
 void loop() {
 
-  ch1 = pulseIn(2, HIGH, 50000); // Read the pulse width of
-  ch2 = pulseIn(3, HIGH, 50000); // each channel
-  ch3 = pulseIn(4, HIGH, 50000);
+  ch1 = pulseIn(2, HIGH, 25000); // Read the pulse width of
+  ch2 = pulseIn(3, HIGH, 25000); // each channel
+  ch3 = pulseIn(4, HIGH, 25000);
 
   Serial.print("Channel 1: ");   // Print the value of
   Serial.print(ch1);             // each channel
