@@ -117,3 +117,25 @@ por
   ch2 = pulseIn(6, HIGH, 50000); // each channel
   ch3 = pulseIn(7, HIGH, 50000);
 ```
+
+La función `pulseIn()` devuelve la longitud del pulso en microsegundos, y así es cómo leemos las señales PWM recibidas. Si todo va bien, deberías ver los valores recibidos por el monitor serie de Arduino. 
+
+Estos números probablemente no tengan mucho significado ahora, pero deberían oscilar entre 1000 y 2000. Lo que importa de verdad es que al mover algunas de las superfícies de control de la emisora el valor asociado a ese canal debería cambiar. 
+
+Qué canal está asociado a cada función depende de la configuración de la emisora. Una forma de descubrirlo sería mover las palancas, joysticks e interruptores pero sólo uno cada vez. Anota qué canal cambia de valor en cada momento.
+
+En general, las emisoras permiten seleccionar enre diferentes _modos_ que determinan qué superfícies controlan cada canal. En la siguiente ilustración se muestra la configuración de canales en _Modo 2_ para una emisora Turnigy TGY 9X:
+
+![](https://images.squarespace-cdn.com/content/v1/51366d91e4b0f24e710c885f/1380891490074-8VJM1DRCN0QOZSTWVT2H/ke17ZwdGBToddI8pDm48kDHPSfPanjkWqhH6pl6g5ph7gQa3H78H3Y0txjaiv_0fDoOvxcdMmMKkDsyUqMSsMWxHk725yiiHCCLfrh8O1z4YTzHvnKhyp6Da-NYroOW3ZGjoBKy3azqku80C789l0mwONMR1ELp49Lyc52iWr5dNb1QJw9casjKdtTg1_-y4jz4ptJBmI9gQmbjSQnNGng/PA030081.jpg)
+
+Resumiendo esta figura indica lo siguiente:
+
+* Joystick Izquierdo - Canal 4 (X), Canal 3 (Y)
+* Joystick Derecho - Canal 1 (X), Canal 2 (Y)
+
+De modo que si movemos el joystick izquierdo arriba y abajo (Y) veremos cambiar los valores del canal 3.
+
+# Control de motores DC con RC
+
+Veamos ahora cómo podemos usar la emisora y el receptor RC para controlar dos motores DC. Necesitarás los siguientes 
+
