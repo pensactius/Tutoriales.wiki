@@ -364,3 +364,236 @@ unsigned long readRC (int channel) {
   return pulseIn(channel, HIGH, 50000);
 }
 ```
+
+## Explicación del código
+
+En primer lugar configuramos los diferentes pines como Entradas o Salidas. Los pines correspondientes al L298N son todos SALIDAS, mientras que los pines para recibir las señales de la emisora serán ENTRADAS.
+
+```C++
+const int ENA = 9;
+const int IN1 = 13;
+const int IN2 = 12;
+// Pines motor B
+const int ENB = 6;
+const int IN3 = 11;
+const int IN4 = 10;
+
+// Pines canales receptor RC
+const int CH1 = 2;  // Izquierda/Derecha
+const int CH3 = 4;  // Adelante/Atrás
+```
+
+Se ha añadido un par de `#defines` para poder usar nombres más fáciles de recordar en código como `DIRECTION` en lugar de tener que acordarme si corresonde al canal 1.
+
+```C++
+#define DIRECTION CH1
+#define THROTTLE  CH3
+```
+
+A continuación definimos unas constantes para los rangos de cada palanca. Podríamos poner los números directamente en el código, pero estas constantes tienen dos ventajas. Por un lado hacen el código más legible y, por otro, si queremos ajustar los rangos no tenemos que buscar los valores por el código. Simplemente cambiándolos una vez en esta sección el cambio se propaga en todo el código allá donde se usen.
+
+```C++
+// Rango de valores que determina cada tipo de
+// movimiento para cada canal
+// Adelante / Atras / Centro
+#define MAX_THROTTLE 1900
+#define MIN_THROTTLE 1075
+#define ZERO_THROTTLE_MIN 1485
+#define ZERO_THROTTLE_MAX 1560
+// Izquierda / Derecha / Centro
+#define MIN_DIRECTION 1061
+#define MAX_DIRECTION 1893
+#define ZERO_DIRECTION_MIN 1475
+#define ZERO_DIRECTION_MAX 1490
+```
+
+Necesitamos _variables_ para poder calcular las potencias a aplicar a cada motor y el factor de escala. Estas variables las hemos definido con tipo _uint16_t_. Este tipo de datos es parecido al _int_ que ya conocemos. Recordemos que el tipo de datos _int_ permite representar números de tipo entero (basicamente números sin decimales, positivos y negativos). El inconveniente del tipo _int_ es que el _tamaño_ que ocupa depende del microcontrolador usado. Para placas Arduino UNO y Nano este es de 16 bits. Mientras que para placas como la ESP32 este es de 32 bits. 
+
+También definimos una variable de tipo _booleana_ para saber si hemos de realizar un movimiento hacia adelante o hacia atrás.
+
+```C++
+// El tipo (uint16_t) garantiza que siempre tendrá 2 bytes y sin signo. 
+// Permite representar valores entre 0..65535. Se usa en este caso
+// en lugar de (int) porque este último depende de cada placa. En Arduino
+// es de 16 bits, mientras que en otras es de 32 bits.
+uint16_t powerM1 = 0;       // Valores posibles: 0 .. 255
+uint16_t powerM2 = 0;       // Valores posibles: 0 .. 255
+uint16_t scaleLeft = 100;   // Valores posibles: 0 .. 100
+uint16_t scaleRight = 100;  // Valores posibles: 0 .. 100
+bool backwards = false;
+```
+
+En la función `setup()` configuramos los pines correspondientes. Además de habilitar el puerto Serie para poder mostrar el estado de las diferentes variables. Esto será muy útil si el robot no se comporta como debería.
+
+```C++
+  // Todos los pines del L298N son SALIDAS
+  pinMode (ENA, OUTPUT);
+  pinMode (IN1, OUTPUT);
+  pinMode (IN2, OUTPUT);
+  pinMode (ENB, OUTPUT);
+  pinMode (IN3, OUTPUT);
+  pinMode (IN4, OUTPUT);
+
+  // Los pines por los que recibimos la información de cada canal de
+  // la emisora son ENTRADAS
+  pinMode (CH1, INPUT);
+  pinMode (CH3, INPUT);
+
+  Serial.begin (9600);
+```
+
+La función `loop()` es muy corta. Usamos un par de funciones que hemos definido más abajo. La primera, `readRC()` lee la señal de la emisora. La usamos para leer la señal del canal de potencia y del de dirección.
+
+Usamos los valores que llegan de la emisora para llamar a la segunda función propia -`moveMotors()`-. Esta función realiza los cálculos pertinentes a partir del estado de las palancas, y aplica la potencia necesaria a los motores y giro para realizar el movimiento deseado.
+
+```C++
+  int rc_direction = readRC (DIRECTION);
+  int rc_throttle = readRC (THROTTLE);
+
+  moveMotors (rc_direction, rc_throttle);
+  delay (100);
+```
+
+Veamos ahora la función más importante: `moveMotors()`. En primer lugar comprobamos si hemos perdido la señal con la emisora. De ser así establecemos las potencias de los motores a cero (¡no queremos que el robot salga despedido sin control si apagamos la emisora!)
+
+```C++
+  // Si los valores recibidos por los dos canales son 0 muy probablemnte
+  // hemos perdido contacto con la emisora. ¡Paramos motores!
+  if (!rc_direction && !rc_throttle) {
+    powerM1 = 0;
+    powerM2 = 0;
+  }
+```
+
+Si recibimos valores de la emisora empezamos comprobando el estado de la palanca de potencia. Primero comprobamos si está en posición neutra (el centro). Si es así, la potencia de los motores también ha de ser cero en ambos.
+
+```C++
+  // Si el stick que controla la velocidad está en la zona central
+  // paramos motores.
+  else if (rc_throttle > ZERO_THROTTLE_MIN && rc_throttle < ZERO_THROTTLE_MAX) {
+    powerM1 = 0;
+    powerM2 = 0;
+  }
+```
+
+Si no está en la zona central, puede que la hayamos movido hacia arriba o hacia abajo. Esto es lo que se comprueba a continuación. Independientemente de si se mueve la palanca hacia arriba o hacia abajo lo que querremos será acelerar progresivamente los dos motores por igual, hasta llegar a la máxima potencia cuando la palanca esté en su extremo superior o inferior.
+
+Para realizar esto usamos la instrucción `map()` de Arduino para convertir el valor recibido por el canal a un valor adecuado para la instrucción `analogWrite()`.
+
+Ponemos a `true` la variable `backwards` si bajamos la palanca, indicando que deberemos establecer el giro de los motores en sentido inverso. En caso contrario, lo establecemos a `false`.
+
+```C++
+  // Si el stick está entre ZERO_THROTTLE_MAX y MAX_THROTTLE significa que hemos
+  // subido la palanca.
+  // En este caso establecemos la potencia de ENA y ENB entre 80 y 255 y
+  // los motores deben girar hacia adelante.
+  else if (rc_throttle > ZERO_THROTTLE_MAX) {
+    powerM1 = map(rc_throttle,
+                  ZERO_THROTTLE_MAX, MAX_THROTTLE,
+                  80, 250);
+    powerM2 = map(rc_throttle,
+                  ZERO_THROTTLE_MAX, MAX_THROTTLE,
+                  80, 250);
+
+    backwards = false;
+  }
+
+  // Si es stick está entre ZERO_THROTTLE_MIN y MIN_THROTTLE significa que hemos
+  // bajado la palanca.
+  // En este caso establecemos la potencia de ENA y ENB entre 80 y 255 y
+  // los motores deben girar hacia atrás.
+  else if (rc_throttle < ZERO_THROTTLE_MIN && rc_throttle > 0) {
+    powerM1 = map(rc_throttle,
+                  ZERO_THROTTLE_MIN, MIN_THROTTLE,
+                  80, 250);
+    powerM2 = map(rc_throttle,
+                  ZERO_THROTTLE_MIN, MIN_THROTTLE,
+                  80, 250);
+
+    backwards = true;
+  }
+```
+
+Una vez determinado el estado de la palanca de _throttle_ miramos la palanca de dirección para establecer los factores de escala para cada motor. Esta también puede estar en tres zonas:
+
+* Zona central: Los factores de escala se mantienen al 100%, con lo que ambos motores mantendrán la misma velocidad y el robot avanza en línea recta.
+* Palanca hacia la izquierda: El factor de escala para el motor izquierdo debe disminuir en proporción al movimiento de la palanca. Nuevamente se usa la instrucción `map()` para convertir el valor recibido por el canal a un valor adecuado entre 1..99. Este valor representa el porcentaje a aplicar a la potencia del motor izquierdo, cuanto más movemos la palanca a la izquierda, menor es el valor, con lo que el giro se cerrará más hacia la izquierda.
+* Palanca hacia la derecha: El factor de escala para el motor derecho debe disminuir aplicando el mismo principio anterior.
+
+```C++
+
+  // Si el stick que controla dirección está en la zona central queremos ir recto.
+  if (rc_direction > ZERO_DIRECTION_MIN && rc_direction < ZERO_DIRECTION_MAX) {
+    scaleLeft  = 100;
+    scaleRight = 100;
+  }
+
+  else if (rc_direction < ZERO_DIRECTION_MIN && rc_direction > 0) {
+    scaleLeft = map (rc_direction,
+                     MIN_DIRECTION, ZERO_DIRECTION_MIN,
+                     1, 99);
+  }
+
+  else if (rc_direction > ZERO_DIRECTION_MAX) {
+    scaleRight = map (rc_direction,
+                      ZERO_DIRECTION_MAX, MAX_DIRECTION,
+                      99, 1);
+  }
+```
+
+Usamos los factores de escala como un porcentaje a aplicar a cada motor. Aplicar un porcentaje significa multiplicar por este y dividir entre 100. 
+
+Pero hay un pequeño problema si hacemos esta operación directamente sobre las variables _powerM1_ y _powerM2_. Estas variables son de 16 bits si programamos en microcontroladores basados en _ATMEL 328P_ -el que lleva Arduino UNO y Arduino Nano-. El máximo valor que se puede representar con un entero de 16 bits sin signo es 65535. Eso significa que si un cálculo produce un resultado mayor, se "le da la vuelta" y no da el resultado correcto.
+
+Para solucionar esto realizamos el cálculo intermedio de multiplicar por 100 usando una variable de tipo _unsigned long_. Este tipo de variable garantiza que el cálculo producirá el resultado correcto.
+
+```C++
+  // Re-escalamos powerM1 y powerM2 segun la posicion del stick izquierda/derecha
+  // powerM1 es de tipo (uint16_t), al multiplicar por scaleLeft se sale de rango 
+  // en cuanto supera 65536, es decir, casi siempre.
+  // Por eso hacemos el cálculo intermedio con unsigned long, que permite representar
+  // valores de hasta 4294967295.
+  unsigned long scaledPowerM1 = powerM1 * scaleLeft;
+  unsigned long scaledPowerM2 = powerM2 * scaleRight;  
+  
+  powerM1 = scaledPowerM1 / 100;
+  powerM2 = scaledPowerM2 / 100;
+
+```
+
+Ahora ya tenemos todas las variables correctamente calculadas para aplicar las potencias a los motores. Usamos `analogWrite()` con los valores calculados de _powerM1_ y _powerM2_ sobre `ENA`y `ENB` para establecer la velocidad de los motores.
+
+Finalmente, gracias a la variable _backwards_ sabemos si hemos de girar en un sentido u otro. Dependiendo del sentido realizamos una combinación de `IN1`,`IN2`,`IN3`,`IN4` u otra para establecer el giro en sentido deseado.
+
+```C++
+
+
+  // Una vez tenemos los valores definitivos de potencia para M1 y M2 establecemos
+  // las potencias de estos mediante analogWrite().
+  analogWrite (ENA, powerM1);
+  analogWrite (ENB, powerM2);
+
+  // Finalmente mandamos la combinación IN1,IN2,IN3,IN4 para mover los motores en
+  // un sentido u otro dependiendo del sentido de giro deseado.
+  if (backwards) {
+    digitalWrite (IN1, 1);
+    digitalWrite (IN2, 0);
+    digitalWrite (IN3, 1);
+    digitalWrite (IN4, 0);
+  }
+  else {
+    digitalWrite (IN1, 0);
+    digitalWrite (IN2, 1);
+    digitalWrite (IN3, 0);
+    digitalWrite (IN4, 1);
+  }
+```
+
+Sólo nos queda analizar la función `readRC()`. Simplemente usa la función de Arduino `pulseIn()` para devolver el valor obtenido de la emisora por el canal especificado.
+
+```C++
+// Utiliza pulseIn() para leer la señal del canal indicado.
+unsigned long readRC (int channel) {
+  return pulseIn(channel, HIGH, 50000);
+}
+```
