@@ -151,7 +151,7 @@ En el ejemplo que veremos usaremos los siguientes componentes:
 * Módulo L298N para controlar los dos motores
 * 2 x baterías tipo 18650 (3.7V/cada una), en total 7.4V. Recuerda que el módulo L298N se "come" unos 2V, así que para dar 6V a los motores necesitamos alimentar el módulo con algo más de voltaje.
 
-Vamos a ver cómo controlar un robot típico de dos ruedas (más un tercer apoyo, normalmente una bola loca) que use un _movimiento diferencial_. En la figura se muestra cómo funciona el movimiento en este tipo de robots (entraído de [42bots.com](https://42bots.com/tutorials/differential-steering-with-continuous-rotation-servos-and-arduino/):
+Vamos a ver cómo controlar un robot típico de dos ruedas (más un tercer apoyo, normalmente una bola loca) que use un _movimiento diferencial_. En la figura se muestra cómo funciona el movimiento en este tipo de robots _(entraído de [42bots.com](https://42bots.com/tutorials/differential-steering-with-continuous-rotation-servos-and-arduino/))_:
 
 ![](https://42bots.com/wp-content/uploads/2014/01/Differential-Steering-Tutorials-42bots2.png)
 
