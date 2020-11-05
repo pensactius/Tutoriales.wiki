@@ -181,6 +181,10 @@ De esta manera se consigue que los motores giren a la misma velocidad si queremo
 # Conexiones
 ![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Motor%20DC%20con%20RC_bb.png)
 
+# Código Movimiento Diferencial con Emisora RC
+
+El código que se muestra a continuación implementa la solución explicada anteriormente. Puede parecer muy largo pero un 50% son comentarios. Se podría hacer más corto también, pero he preferido la claridad por encima de la eficiencia. A continuación se explicará con más detalle su funcionamiento.
+
 ```C++
 //
 // Control con emisora de Radio Control
