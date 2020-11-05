@@ -194,6 +194,9 @@ El código que se muestra a continuación implementa la solución explicada ante
 // M1: Motor Izquierdo
 // M2: Motor Derecho
 //
+// Se usa un combo emisora/receptor que se comuniquen usando PWM. 
+// Se usan dos canales:
+//
 // Canal 1: Izquierda / Derecha
 // Canal 2: Adelante / Atras
 //
