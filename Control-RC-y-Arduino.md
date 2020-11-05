@@ -187,7 +187,7 @@ El código que se muestra a continuación implementa la solución explicada ante
 
 ```C++
 //
-// Control con emisora de Radio Control
+// Control de un robot con movimiento diferencial con emisora de Radio Control
 //
 // Utiliza un módulo L298N para controlar los motores.
 //
