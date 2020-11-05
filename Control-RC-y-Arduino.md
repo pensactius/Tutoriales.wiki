@@ -161,6 +161,23 @@ El principio de operación es muy simple:
 * Cuando las dos ruedas giran en la misma dirección, pero a diferentes velocidades, el robot gira en el sentido de la rueda que gira más lento. Por ejemplo, si la rueda derecha gira más rápido que la rueda derecha, el robot girará a la izquierda.
 * Si las dos ruedas giran a la misma velocidad, pero sentido contrario, el robot gira sobre sí mismo respecto el centro entre las dos ruedas.
 
+
+Esto tiene consecuencias a la hora de pensar el código para controlar el robot desde la emisora de Radio Control. Controlaremos el robot usando dos canales:
+
+* Canal 3: Controla la potencia _(Throttle)_ del robot
+Si movemos esta palanca hacia arriba o hacia abajo deberán moverse las ruedas con la misma potencia y los motores girarán en un sentido u otro dependiende de si avanzamos (palanca subida) o retrocedemos (palanca bajada).
+
+* Canal 1: Controla la _dirección_ (izquierda/derecha)
+Si movemos esta palanca hacia la izquierda querremos que la rueda izquierda vaya perdiendo velocidad. De esta manera, como hemos visto antes, el robot girará hacia la izquierda. Si movemos la palanca a la derecha queremos que sea la rueda derecha la que pierda velocidad.
+
+Teniendo en cuenta este comportamiento la solución que se me ha ocurrido es la siguiente:
+
+* Al mover la palanca de _throttle_ se calculará la potencia a aplicar a los dos motores por igual
+* Se aplicará a las potencias de cada motor un factor de escala (diferente para cada motor), que indicará de 0..100 el porcentaje de potencia a aplicar.
+* Este porcentaje variará al mover la palanca que controla la dirección (izquierda/derecha). Al mover la palanca a la izquierda el factor del motor izquierdo disminuye, si se mueve a la derecha es el factor del motor derecho el que disminuye.
+
+De esta manera se consigue que los motores giren a la misma velocidad si queremos ir en línea recta o realizan el movimiento diferencial deseado dependiendo de la dirección de giro.
+
 # Conexiones
 ![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Motor%20DC%20con%20RC_bb.png)
 
