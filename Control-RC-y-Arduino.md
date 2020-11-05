@@ -139,9 +139,9 @@ Resumiendo esta figura indica lo siguiente:
 
 De modo que si movemos el joystick izquierdo arriba y abajo (Y) veremos cambiar los valores del canal 3.
 
-# Control de motores DC con RC
+# Control de un Robot con Movimiento Diferencial
 
-Veamos ahora cómo podemos usar la emisora y el receptor RC para controlar dos motores DC. 
+Veamos ahora cómo podemos usar la emisora y el receptor RC para controlar un robot que use _movimiento diferencial_ con motores DC. 
 
 En el ejemplo que veremos usaremos los siguientes componentes:
 
