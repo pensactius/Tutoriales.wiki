@@ -137,5 +137,226 @@ De modo que si movemos el joystick izquierdo arriba y abajo (Y) veremos cambiar 
 
 # Control de motores DC con RC
 
-Veamos ahora cómo podemos usar la emisora y el receptor RC para controlar dos motores DC. Necesitarás los siguientes 
+Veamos ahora cómo podemos usar la emisora y el receptor RC para controlar dos motores DC. 
 
+En el ejemplo que veremos usaremos los siguientes componentes:
+
+* 2 x motores de DC de 6V
+* Receptor RC con soporte PWM de 6CH (sólo usamos dos canales, así que un receptor con menos canales servirá)
+* Emisora RC de 6CH con soporte PWM (sólo usamos dos canales, así que una emisora con menos canales servirá)
+* Módulo L298N para controlar los dos motores
+* 2 x baterías tipo 18650 (3.7V/cada una), en total 7.4V. Recuerda que el módulo L298N se "come" unos 2V, así que para dar 6V a los motores necesitamos alimentar el módulo con algo más de voltaje.
+
+Vamos a ver cómo controlar un robot típico de dos ruedas (más un tercer apoyo, normalmente una bola loca) que use un _movimiento diferencial_. En la figura se muestra cómo funciona el movimiento en este tipo de robots (entraído de [42bots.com](https://42bots.com/tutorials/differential-steering-with-continuous-rotation-servos-and-arduino/):
+
+[](https://42bots.com/wp-content/uploads/2014/01/Differential-Steering-Tutorials-42bots2.png)
+
+El principio de operación es muy simple:
+
+* Cuando las dos ruedas giran en la misma dirección y a la misma velocidad el robot se mueve en línea recta
+* Cuando las dos ruedas giran en la misma dirección, pero a diferentes velocidades, el robot gira en el sentido de la rueda que gira más lento. Por ejemplo, si la rueda derecha gira más rápido que la rueda derecha, el robot girará a la izquierda.
+* Si las dos ruedas giran a la misma velocidad, pero sentido contrario, el robot gira sobre sí mismo respecto el centro entre las dos ruedas.
+
+# Conexiones
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Motor%20DC%20con%20RC_bb.png)
+
+```C++
+//
+// Control con emisora de Radio Control
+//
+// Utiliza un módulo L298N para controlar los motores.
+//
+// M1: Motor Izquierdo
+// M2: Motor Derecho
+//
+// Canal 1: Izquierda / Derecha
+// Canal 2: Adelante / Atras
+//
+// Creado por: Andrés Mata para PensActius
+//
+
+// Pines motor A
+const int ENA = 9;
+const int IN1 = 13;
+const int IN2 = 12;
+// Pines motor B
+const int ENB = 6;
+const int IN3 = 11;
+const int IN4 = 10;
+
+// Pines canales receptor RC
+const int CH1 = 2;  // Izquierda/Derecha
+const int CH3 = 4;  // Adelante/Atrás
+#define DIRECTION CH1
+#define THROTTLE  CH3
+
+// Rango de valores que determina cada tipo de
+// movimiento para cada canal
+// Adelante / Atras / Centro
+#define MAX_THROTTLE 1900
+#define MIN_THROTTLE 1075
+#define ZERO_THROTTLE_MIN 1485
+#define ZERO_THROTTLE_MAX 1560
+// Izquierda / Derecha / Centro
+#define MIN_DIRECTION 1061
+#define MAX_DIRECTION 1893
+#define ZERO_DIRECTION_MIN 1475
+#define ZERO_DIRECTION_MAX 1490
+
+// El tipo (uint16_t) garantiza que siempre tendrá 2 bytes y sin signo. 
+// Permite representar valores entre 0..65536. Se usa en este caso
+// en lugar de (int) porque este último depende de cada placa. En Arduino
+// es de 16 bits, mientras que en otras es de 32 bits.
+uint16_t powerM1 = 0;       // Valores posibles: 0 .. 255
+uint16_t powerM2 = 0;       // Valores posibles: 0 .. 255
+uint16_t scaleLeft = 100;   // Valores posibles: 0 .. 100
+uint16_t scaleRight = 100;  // Valores posibles: 0 .. 100
+bool backwards = false;
+
+//---------------------------------------------------------
+// SETUP    SETUP    SETUP    SETUP    SETUP    SETUP
+//---------------------------------------------------------
+void setup() {
+  // Todos los pines del L298N son SALIDAS
+  pinMode (ENA, OUTPUT);
+  pinMode (IN1, OUTPUT);
+  pinMode (IN2, OUTPUT);
+  pinMode (ENB, OUTPUT);
+  pinMode (IN3, OUTPUT);
+  pinMode (IN4, OUTPUT);
+
+  // Los pines por los que recibimos la información de cada canal de
+  // la emisora son ENTRADAS
+  pinMode (CH1, INPUT);
+  pinMode (CH3, INPUT);
+
+  Serial.begin (9600);
+}
+
+//---------------------------------------------------------
+// LOOP    LOOP    LOOP    LOOP    LOOP    LOOP    LOOP
+//---------------------------------------------------------
+void loop() {
+  int rc_direction = readRC (DIRECTION);
+  int rc_throttle = readRC (THROTTLE);
+
+  moveMotors (rc_direction, rc_throttle);
+  delay (100);
+}
+
+//---------------------------------------------------------
+// moveMotors    moveMotors    moveMotors    moveMotors    
+//---------------------------------------------------------
+void moveMotors (int rc_direction, int rc_throttle) {
+  // Si los valores recibidos por los dos canales son 0 muy probablemnte
+  // hemos perdido contacto con la emisora. ¡Paramos motores!
+  if (!rc_direction && !rc_throttle) {
+    powerM1 = 0;
+    powerM2 = 0;
+  }
+
+  // Si el stick que controla la velocidad está en la zona central
+  // paramos motores.
+  else if (rc_throttle > ZERO_THROTTLE_MIN && rc_throttle < ZERO_THROTTLE_MAX) {
+    powerM1 = 0;
+    powerM2 = 0;
+  }
+
+  // Si el stick está entre ZERO_THROTTLE_MAX y MAX_THROTTLE significa que hemos
+  // subido la palanca.
+  // En este caso establecemos la potencia de ENA y ENB entre 80 y 255 y
+  // los motores deben girar hacia adelante.
+  else if (rc_throttle > ZERO_THROTTLE_MAX) {
+    powerM1 = map(rc_throttle,
+                  ZERO_THROTTLE_MAX, MAX_THROTTLE,
+                  80, 250);
+    powerM2 = map(rc_throttle,
+                  ZERO_THROTTLE_MAX, MAX_THROTTLE,
+                  80, 250);
+
+    backwards = false;
+  }
+
+  // Si es stick está entre ZERO_THROTTLE_MIN y MIN_THROTTLE significa que hemos
+  // bajado la palanca.
+  // En este caso establecemos la potencia de ENA y ENB entre 80 y 255 y
+  // los motores deben girar hacia atrás.
+  else if (rc_throttle < ZERO_THROTTLE_MIN && rc_throttle > 0) {
+    powerM1 = map(rc_throttle,
+                  ZERO_THROTTLE_MIN, MIN_THROTTLE,
+                  80, 250);
+    powerM2 = map(rc_throttle,
+                  ZERO_THROTTLE_MIN, MIN_THROTTLE,
+                  80, 250);
+
+    backwards = true;
+  }
+
+  // Si el stick que controla dirección está en la zona central queremos ir recto.
+  if (rc_direction > ZERO_DIRECTION_MIN && rc_direction < ZERO_DIRECTION_MAX) {
+    scaleLeft  = 100;
+    scaleRight = 100;
+  }
+
+  else if (rc_direction < ZERO_DIRECTION_MIN && rc_direction > 0) {
+    scaleLeft = map (rc_direction,
+                     MIN_DIRECTION, ZERO_DIRECTION_MIN,
+                     1, 99);
+  }
+
+  else if (rc_direction > ZERO_DIRECTION_MAX) {
+    scaleRight = map (rc_direction,
+                      ZERO_DIRECTION_MAX, MAX_DIRECTION,
+                      99, 1);
+  }
+
+  // Re-escalamos powerM1 y powerM2 segun la posicion del stick izquierda/derecha
+  // powerM1 es de tipo (uint16_t), al multiplicar por scaleLeft se sale de rango 
+  // en cuanto supera 65536, es decir, casi siempre.
+  // Por eso hacemos el cálculo intermedio con unsigned long, que permite representar
+  // valores de hasta 4294967295.
+  unsigned long scaledPowerM1 = powerM1 * scaleLeft;
+  unsigned long scaledPowerM2 = powerM2 * scaleRight;  
+  
+  powerM1 = scaledPowerM1 / 100;
+  powerM2 = scaledPowerM2 / 100;
+
+  // Lo siguiente es un pequeño truco para mostrar salida por el monitor Serial
+  // con menos líneas. No es importante
+  char buff[80];
+  sprintf (buff, "thr: %d, %s, scL: %d, scR: %d, ENA: %d, ENB: %d",
+           rc_throttle,
+           backwards ? "BWD" : "FWD",
+           scaleLeft, scaleRight,
+           powerM1, powerM2);
+  Serial.println (buff);
+
+  // Una vez tenemos los valores definitivos de potencia para M1 y M2 establecemos
+  // las potencias de estos mediante analogWrite().
+  analogWrite (ENA, powerM1);
+  analogWrite (ENB, powerM2);
+
+  // Finalmente mandamos la combinación IN1,IN2,IN3,IN4 para mover los motores en
+  // un sentido u otro dependiendo del sentido de giro deseado.
+  if (backwards) {
+    digitalWrite (IN1, 1);
+    digitalWrite (IN2, 0);
+    digitalWrite (IN3, 1);
+    digitalWrite (IN4, 0);
+  }
+  else {
+    digitalWrite (IN1, 0);
+    digitalWrite (IN2, 1);
+    digitalWrite (IN3, 0);
+    digitalWrite (IN4, 1);
+  }
+}
+
+//---------------------------------------------------------
+// readRC    readRC    readRC    readRC    readRC    
+//---------------------------------------------------------
+// Utiliza pulseIn() para leer la señal del canal indicado.
+unsigned long readRC (int channel) {
+  return pulseIn(channel, HIGH, 50000);
+}
+```
