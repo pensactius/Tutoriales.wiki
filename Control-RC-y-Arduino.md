@@ -1,3 +1,7 @@
+***
+_Esta página está en construcción, se irán añadiendo nuevos contenidos_
+***
+
 ![](https://images-na.ssl-images-amazon.com/images/I/71ZHBaHplQL._AC_SX425_.jpg)
 
 En este tutorial veremos como interpretar las señales que llegan de una emisora RC (Radio Control) desde Arduino para mover motores DC o Servo.
