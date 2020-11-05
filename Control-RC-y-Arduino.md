@@ -153,7 +153,7 @@ En el ejemplo que veremos usaremos los siguientes componentes:
 
 Vamos a ver cómo controlar un robot típico de dos ruedas (más un tercer apoyo, normalmente una bola loca) que use un _movimiento diferencial_. En la figura se muestra cómo funciona el movimiento en este tipo de robots (entraído de [42bots.com](https://42bots.com/tutorials/differential-steering-with-continuous-rotation-servos-and-arduino/):
 
-[](https://42bots.com/wp-content/uploads/2014/01/Differential-Steering-Tutorials-42bots2.png)
+![](https://42bots.com/wp-content/uploads/2014/01/Differential-Steering-Tutorials-42bots2.png)
 
 El principio de operación es muy simple:
 
