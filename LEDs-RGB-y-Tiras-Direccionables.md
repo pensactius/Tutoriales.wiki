@@ -1,0 +1,70 @@
+_(Información extraída de [DroneBot Workshop](https://dronebotworkshop.com/rgb-leds/))_
+
+<img src="https://ae01.alicdn.com/kf/Hd0a246a02e2f45ada113529981d20df9G/Tira-de-luces-Led-direccionable-individualmente-1-5m-5V-WS2812B-WS2812-RGB-inteligente-tiras-de-p.jpg_Q90.jpg_.webp" width="640"/>
+
+# Introducción
+
+Los LEDs son excelentes como indicadores y _display_ de bajo coste. Consumen poco y son ideales para proyectos alimentados con baterías.
+
+Los LEDs RGB están formados por tres LEDs combinados en un mismo encapsulado. Además de emitir los tres colores primarios RGB (rojo, verde, azul) pueden mostrar potencialmente cualquier color del arco iris combinado diferentes intensidades de cada componente de los tres colores.
+
+Hay diferentse modelos de LEDs RGB, en este artículo veremos dos tipos:
+
+* LED RGB estandard
+* LEDs RGB _inteligentes_
+
+Los LEDs estandard pueden usarse directamente, mientras que las tiras de LEDs _inteligentes_ requiren de un microcontrolador. Un Arduino es ideal para ambos tipos.
+
+![](https://i0.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-leds.jpg?w=768&ssl=1)
+
+
+Antes de realizar los proyectos con LEDs echemos un vistazo a la teoría del color, esto nos ayudará a entender cómo crear multitud de colores a partir de los tres primarios.
+
+# Teoría del Color
+
+La teoría del color estudia la mezcla de colores para obtener diferentes efectos visuales.
+
+Los primeros trabajos alrededor de la teoría del color datan de mediados del 1400 y los primeras investigaciones fueron realizadas por Leonardo da Vinci e Isaac Newton. Fue Newton quien elaboró el concepto de _rueda de color_, un diagrama que describe el uso de "colores coplementarios" que se usa todavía hoy en día.
+
+Estos trabajos iniciales eran muy subjetivos ya que se basaban en la percepción personal, más que en uso de modelos del mundo real.
+
+La teoría del color moderna data de finales del siglo 19 y principios del 20.
+
+##  Mezcla Aditiva vs Substractiva
+
+Hay dos modelos básicos de mezcla de colores - Aditivo y Substractivo.
+
+![](https://i0.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-cmy-primary-colors.jpg?w=768&ssl=1)
+
+Los modelos aditivos usan los colores primarios que se AÑADEN entre ellos para producir el color deseado. El modelo Substractivo funciona al contrario, los colores primarios se substraen uno del otro para conseguir el efecto deseado.
+
+El modelo aditivo se usa en dispositivos que emiten luz, como nuestros LEDs RGB o la pantalla de vídeo en la que probablemente estás leyendo esto ahora. El modelo RGB es el más popular (pero no el único) y usa una mezcla de Rojo, Verde y Azul para crear prácticamente cualquier color.
+
+Uno de los colores que no se pueden crear con el modelo aditivo es el Negro. Por este motivo, las pantallas que usan el esquema RGB se contruyen normalmente sobre un fondo negro, de forma que la ausencia de rojo, verde y azul da como resultado el negro.
+
+Si se combina con igual intensidad rojo, verde y azul da como resultado el blanco. 
+
+Un modelo Substractivo bastante común es el Cyan, Magenta, Yellow (cian, magenta, amarillo) o CMY. El modelo substrativo se usa en medios que absorben luz, como los medios impresos. Si tienes una impresora a color los cartuchos que usa son precisamente de color cyan, magenta y amarillo.
+
+Muchas impresoras usan el modelo CMYK, donde la "K" viene de "key" (clave), y representa el color clave que es el negro.
+
+Los modelos CMY o CMYK no pueden producir blanco, por eso normalmente se usan sobre un medio (papel) blanco de forma que la ausencia de color da precisamente el blanco del papel.
+
+Puesto que los LEDs usan el modelo aditivo nos centraremos en este modelo a lo largo de este artículo.
+
+## Temperatura de Color
+
+Si alguna vez has comoprado luces para casa probablemente habrás oído el término "temperatura del color".
+
+La temperatura del color explica la diferencia de tonalidad entre dos bombillas que son, en principio, blancas ambas, pero que emiten diferente color.
+
+![](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/color-temperature.jpg?w=768&ssl=1)
+
+La temperatura de color se mide en Grados Kelvin.
+
+La bombilla que emite un color blanco cálido de tu comedor o dormitorio suele tener una temperatura de unos 2700 - 3200 grados Kelvin.
+
+Las luces usadas en estudios de video o fotografía suelen ser de unos 5500 - 5600 grados Kelvin, parecida a la temperatura de color de la luz solar.
+
+Cuanta más alta es la temperatura más blanca se percibe la luz, mientras que a menos temperatura más rojiza se percibe.
+
