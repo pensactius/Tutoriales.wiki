@@ -128,4 +128,4 @@ Observa que el LED rojo tiene un _forward voltage drop_ diferente a los otros do
 
 Veamos cómo calcular la resistencia para el LED rojo. Si ponemos los valores de arriba en la fórmula de Ohm:
 
-![](https://latex.codecogs.com/svg.latex?\dpi{400}%20\frac{5V-2V}{\0.03A}%20=%20\frac{3V}{\0.03A}%20=%20100%20%20\Omega)
+![](https://latex.codecogs.com/svg.latex?\dpi{400}%20R=%20\frac{5V-2V}{\0.03A}%20=%20\frac{3V}{\0.03A}%20=%20100%20%20\Omega)
