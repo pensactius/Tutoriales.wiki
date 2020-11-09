@@ -82,7 +82,8 @@ El segundo tipo serán los LEDs RGB _direccionables_ o _inteligentes_, también 
 
 Los LED RGB básicos están disponibles en dos configuraciones - ánodo común y cátodo común. La configuración describe qué pata de los tres leds internos está conectada entre ellos - la positiva (ánodo común) o la negativa (cátodo común).
 
-_(Imagen extraída de [ebotics.com](https://www.ebotics.com/activity/project-no-2-control-a-rgb-led/))_
+![](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-common-anode-and-cathode.jpg?w=768&ssl=1)
 
-[](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-common-anode-and-cathode.jpg?w=768&ssl=1)
-[](https://www.ebotics.com/wp-content/uploads/2018/06/ANOD_CATHOD-624x598.png)
+_(Imagen extraída de [ebotics.com](https://www.ebotics.com/activity/project-no-2-control-a-rgb-led/))_
+<img src="https://www.ebotics.com/wp-content/uploads/2018/06/ANOD_CATHOD-624x598.png" width="300"/>
+
