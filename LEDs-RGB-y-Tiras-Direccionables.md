@@ -85,7 +85,7 @@ Los LED RGB básicos están disponibles en dos configuraciones - ánodo común y
 ![](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-common-anode-and-cathode.jpg?w=768&ssl=1)
 
 _(Imagen extraída de [ebotics.com](https://www.ebotics.com/activity/project-no-2-control-a-rgb-led/))_
-<img src="https://www.ebotics.com/wp-content/uploads/2018/06/ANOD_CATHOD-624x598.png" width="300")/>
+<img src="https://www.ebotics.com/wp-content/uploads/2018/06/ANOD_CATHOD-624x598.png" width="300"/>
 
 En cualquier caso el LED tendrá cuatro conexiones:
 
