@@ -129,3 +129,25 @@ Observa que el LED rojo tiene un _forward voltage drop_ diferente a los otros do
 Veamos cómo calcular la resistencia para el LED rojo. Si ponemos los valores de arriba en la fórmula de Ohm:
 
 ![](https://latex.codecogs.com/svg.latex?\dpi{400}%20R=%20\frac{5V-2V}{\0.03A}%20=%20\frac{3V}{\0.03A}%20=%20100%20%20\Omega)
+
+Siguiendo el mismo procedimiento obtenemos los valores de resistencias:
+
+* Rojo - 100 Ohms
+* Verde y Azul - 50 Ohms
+
+100 Ohms es un valor estandard de resistencia, pero 50 Ohms no. Puedes usar 47 Ohm o 56 que sí son valores estandard.
+
+
+Ten en cuenta que con estos valores la intensidad que circula por los LEDs será la máxima permitida y se deteriorarán antes. Además, la mayoría de microcontroldores no son capaces de proporcionar estos valores de intensidad y puedes dañar la placa. 
+
+Es recomendable siempre trabajar con intensidades menores a las máximas.
+
+# LEDs RGB con Arduino
+
+Ahora es el momento de conectar los LEDs y realizar algunas pruebas.
+
+En este experimento usaremos Arduino para ajustar las intensidades de los LEDs rojo, verde y azul. Esto nos permitirá realizar combinaciones de cualquier color que queramos (excepto negro).
+
+Para controlar los niveles usaremos tres potenciómetros, cualquier tipo sirve, siempre que el valor sea de al menos 10k.
+
+Usaremos 
