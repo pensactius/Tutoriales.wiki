@@ -68,3 +68,21 @@ Las luces usadas en estudios de video o fotografía suelen ser de unos 5500 - 56
 
 Cuanta más alta es la temperatura más blanca se percibe la luz, mientras que a menos temperatura más rojiza se percibe.
 
+# LEDs RGB Básicos
+
+Usaremos dos tipos de LEDs RGB en nuestros experimentos.
+
+El primer tipo es lo que llamaremos "básico", el típico LED RGB que viene en un encapsulado como se muestra en la figura:
+
+![](https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQe0m6tCQHrUhsREPFNPnamW-OC2LtlWQbz3H5wfs2dWU9FAVAAdop1-FJgS5u00pGr1cnox68&usqp=CAc)
+
+El segundo tipo serán los LEDs RGB _direccionables_ o _inteligentes_, también conocidos como "NeoPixel".
+
+# LED RGB de Ánodo & Cátodo común
+
+Los LED RGB básicos están disponibles en dos configuraciones - ánodo común y cátodo común. La configuración describe qué pata de los tres leds internos está conectada entre ellos - la positiva (ánodo común) o la negativa (cátodo común).
+
+_(Imagen extraída de [ebotics.com](https://www.ebotics.com/activity/project-no-2-control-a-rgb-led/))_
+
+[](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-common-anode-and-cathode.jpg?w=768&ssl=1)
+[](https://www.ebotics.com/wp-content/uploads/2018/06/ANOD_CATHOD-624x598.png)
