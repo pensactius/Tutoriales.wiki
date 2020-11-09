@@ -82,8 +82,50 @@ El segundo tipo serán los LEDs RGB _direccionables_ o _inteligentes_, también 
 
 Los LED RGB básicos están disponibles en dos configuraciones - ánodo común y cátodo común. La configuración describe qué pata de los tres leds internos está conectada entre ellos - la positiva (ánodo común) o la negativa (cátodo común).
 
-![](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-common-anode-and-cathode.jpg?w=768&ssl=1)
-
 _(Imagen extraída de [ebotics.com](https://www.ebotics.com/activity/project-no-2-control-a-rgb-led/))_
-<img src="https://www.ebotics.com/wp-content/uploads/2018/06/ANOD_CATHOD-624x598.png" width="300"/>
 
+![](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-common-anode-and-cathode.jpg?w=768&ssl=1)
+![](https://www.ebotics.com/wp-content/uploads/2018/06/ANOD_CATHOD-624x598.png)
+
+En cualquier caso el LED tendrá cuatro conexiones:
+
+* Conexión Común (Ánodo o Cátodo)
+* LED rojo (R)
+* LED verde (G)
+* LED azul (B)
+
+Típicamente estos LEDs RGB tienen el siguiente pinout:
+
+![](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-led-pinout.jpg?w=768&ssl=1)
+
+## Resistencias de protección
+
+No puedes conectar directamente el LED RGB a la fuente de alimentación (o los pines de Arduino) o destruirás rápidamente el LED. Como cualquier otro LED necesitarás proteger cada LED interno de exceso de corriente.
+
+Necesitarás un total de tres resistencias de protección, una por cada LED. No intentes usar sólo una en la pata común.
+
+Como cualquier otro LED necesitas una serie de parámetros primero para calcular los valoes de estas resistencias:
+
+* Voltaje de Alimentación (Vs) - El voltaje que proviene de la fuente de alimentación
+* LED Forward Drop Voltage (Vf) - El voltaje que _pasa_ por el LED al conectarlo al circuito
+* Máxima corriente del LED (i) - Cuánta corriente puede soportar el LED
+
+Los dos últimos parámetros los puedes encontrar en la hoja de especificación del LED.
+
+Siendo estrictos, no deberáis asumir que los tres LEDs internos tienen las mismas especificaciones. Normalmente el _Vf_ de cada LED será diferente.
+
+Una vez encontrados los parámetros de cada LED interno puedes usar la siguiente fórmula para determinar la resistencia de cada uno:
+
+![](https://i0.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/led-dropping-resistor-formula.jpg?w=768&ssl=1)
+
+Recuerda que en la fórmula las unidades de corriente son en amperios pero muchos fabricantes de LEDs dan las unidades en miliamperios. Por tanto un valor de 30 miliamperios significa 0.03 amperios.
+
+Como ejemplo el LED usado en el proyecto extraído de [dronebotworkshop.com](https://dronebotworkshop.com/rgb-leds/) tiene las siguientes especificaciones:
+
+![](https://i1.wp.com/dronebotworkshop.com/wp-content/uploads/2018/04/rgb-led-specs.jpg?w=768&ssl=1)
+
+Observa que el LED rojo tiene un _forward voltage drop_ diferente a los otros dos LEDs. Por tanto, para hacerlo bien, deberías usar valores diferentes para cada resistencia de protección.
+
+Veamos cómo calcular la resistencia para el LED rojo. Si ponemos los valores de arriba en la fórmula de Ohm:
+
+![](https://latex.codecogs.com/svg.latex?\dpi{400}%20\frac{5V-2V}{\0.03A}%20=%20\frac{3V}{\0.03A}%20=%20100%20%20\Omega)
