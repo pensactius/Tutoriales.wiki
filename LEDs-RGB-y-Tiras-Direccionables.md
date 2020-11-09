@@ -151,3 +151,4 @@ En este experimento usaremos Arduino para ajustar las intensidades de los LEDs r
 Para controlar los niveles usaremos tres potenciómetros, cualquier tipo sirve, siempre que el valor sea de al menos 10k.
 
 Usaremos 
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Control%20LED%20RGB%20Con%20Pot.PNG)
