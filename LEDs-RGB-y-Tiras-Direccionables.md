@@ -106,9 +106,13 @@ Necesitarás un total de tres resistencias de protección, una por cada LED. No 
 
 Como cualquier otro LED necesitas una serie de parámetros primero para calcular los valoes de estas resistencias:
 
-* Voltaje de Alimentación (Vs) - El voltaje que proviene de la fuente de alimentación
-* LED Forward Drop Voltage (Vf) - El voltaje que _pasa_ por el LED al conectarlo al circuito
-* Máxima corriente del LED (i) - Cuánta corriente puede soportar el LED
+***
+```
+- Voltaje de Alimentación (Vs)  - El voltaje que proviene de la fuente de alimentación
+- LED Forward Drop Voltage (Vf) - El voltaje que _pasa_ por el LED al conectarlo al circuito
+- Máxima corriente del LED (i)  - Cuánta corriente puede soportar el LED
+```
+***
 
 Los dos últimos parámetros los puedes encontrar en la hoja de especificación del LED.
 
