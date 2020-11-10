@@ -269,6 +269,32 @@ Necesitamos convertir este valor para mantenerlo a un rango entre 0 y 255 para l
 
 Una vez realizada la conversión simplemente pasamos los valores a la función que vimos anteriormente, _setColor_.
 
-Finalmente escribimos los valores al monitor serie, y vuelta a empezar.
+Finalmente escribimos los valores al monitor serie.
+
+
+Controlar un LED RGB es bastante sencillo. Pero cómo hacer para controlar multitud de LEDs RGB?
+
+Si quieres controlar muchos LEDs RGB, como una tira de LEDs RGB (no direccionable), podrías usar tres transistores y una fuente externa de alimentación con el _sketch_ que acabamos de ver. Los transistores son `imprescindibles` ya que las salidas de Arduino (y cualquier placa) son incapaces de proporcionar tanta corriente.
+
+Por supuesto esto permitirá controlar tantos LEDs RGB como los transistores y fuentes de alimentación sean capaces de soportar, siempre y cuando lo que quieras es encenderlos todos del mismo color.
+
+Pero ¿y si lo que quieres es controlar múltiples LEDs RGB de manera independiente? Para eso necesitas un tipo de tira de LEDs RGB diferente.
+
+# Tira de LEDs RGB Direccionable
+
+Hay otro tipo de tira de LEDs RGB muy popular, la llamada tira de LEDs RGB "direccionable" o "inteligente". Es posible que las hayas visto con el nombre "NeoPixels" que en realidad no es maś que el nombre que la compañía Adafruit ha dado a su línea de LEDs RGB direccionables.
+
+Estos LEDs direccionables usan un circuito integrado llamado WS2812 que se encarga de controlar los LEDs RGB. Los LEDs tienen este chip integrado en el mismo encapsulado.
+
+Cada LED RGB WS2812 tiene cuatro conexiones, igual que un LED RGB convencional. Pero a diferencia de un LED convencional no exponen los elementos RGB de forma directa, sino de la siguiente forma:
+
+* `Data In` - Entrada bien desde el microcontrolador o desde el LED anterior en la cadena
+
+* `5-Volts` - La alimentación de la tira. No es necesario resistencia de protección, ya que cada LED tiene la suya propia interna.
+
+* `Ground` - La conexión a Ground (tierra).
+
+* `Data Out` - Salida que se conecta al siguiente LED de la cadena.
+
 
 
