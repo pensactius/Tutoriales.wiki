@@ -104,7 +104,7 @@ No puedes conectar directamente el LED RGB a la fuente de alimentación (o los p
 
 Necesitarás un total de tres resistencias de protección, una por cada LED. No intentes usar sólo una en la pata común.
 
-Como cualquier otro LED necesitas una serie de parámetros primero para calcular los valoes de estas resistencias:
+Como cualquier otro LED, necesitas una serie de parámetros para calcular los valores de estas resistencias:
 
 ***
 ```
