@@ -249,3 +249,26 @@ void setcolor (int redValue, int greenValue, int blueValue)
   analogWrite (LED_BLUE, blueValue);
 }
 ```
+Comenzamos definiendo una serie de constantes para hacer más legible el código. En primer lugar definimos los pines que se usan para conectar el LED RGB. Los tres pines que controlan cada LED interno del RGB han de soportar PWM. Si usas una placa diferente a Arduino deberás buscar qué pines soportan esta característica.
+
+A continuación definimos trs constantes más para los pines de las tres entradas analógicas usadas por los potenciómetros.
+
+Usamos tres variables de tipo entero para almacenar los valores rojo, verde, azul que pasaremos a los LEDs (también usado de forma temporal para leer los valores de los potenciómetros).
+
+En la función `setup()` definimos los pines del LED RGB como salidas. También inicializamos el monitor serie para poder mostrar los valores RGB por pantalla. Fíjate que no es necesario definir los pines analógicos (A1, A2, etc.) como entradas ya que éstos únicamente pueden funcionar como entrada, y por tanto no hay ambigüidad a la hora de usarlos.
+
+Antes de comentar la función _loop_ veamos la función `setColor()`. Esta es una función propia - la hemos creado nosotros - para establecer el color del LED RGB. 
+
+La función acepta tres entradas - en terminología informática se dice que acepta tres parámetros - una para cada color. Utilizando la función de [Arduino analogWrite](https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/) producimos la señal PWM por el pin correspondiente.
+
+Ahora que ya entendemos la función _setColor_ ya podemos volver al _loop_.
+
+Comenzamos la función `loop()` leyendo los valores de los tres potenciómetros usando la función de [Arduino analogRead](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/). Esta función produce un rango de valores que depende de la placa. En Arduino Uno y similares (Arduino Nano, Pro mini, etc.) el rango de valores va de `0` a `1023`, ya que el microcontrolador que llevan - _Atmel 328P_ - tiene un ADC (Analog Digital Converter - Conversor Digital Analógico) de 10 bits de resolución.
+
+Necesitamos convertir este valor para mantenerlo a un rango entre 0 y 255 para la intensidad de cada componente RGB. Para eso usamos la función [Arduino map](https://www.arduino.cc/reference/en/language/functions/math/map/).
+
+Una vez realizada la conversión simplemente pasamos los valores a la función que vimos anteriormente, _setColor_.
+
+Finalmente escribimos los valores al monitor serie, y vuelta a empezar.
+
+
