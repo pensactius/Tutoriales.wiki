@@ -155,7 +155,7 @@ Para controlar los niveles usaremos tres potenciómetros, cualquier tipo sirve, 
 
 Usaremos resistencias de 220 ohm para los tres LEDs internos, aunque puedes ajustar los valores y usar valores diferentes para cada LED. Esto permitiría un control más preciso de las intensidades de cada LED. Busca las especificaciones de tu LED (probablemente encontrarás una en Internet) y aplica la fórmula mostrada anteriormente.
 
-Usaremos PWM para controlar la intensidad de los LEDs. Si necesitas un repaso de cómo funciona PWM echa un vistazo al artículo "[](../Control-de-Motores-DC-con-el-M%C3%B3dulo-L298N)". En este artículo se usaba PWM para regular la velocidad de los motores DC pero sigue siendo válido para controlar el brillo de los LEDs.
+Usaremos PWM para controlar la intensidad de los LEDs. Si necesitas un repaso de cómo funciona PWM echa un vistazo al artículo "[Control de Motores DC con el Módulo L298N](../Control-de-Motores-DC-con-el-M%C3%B3dulo-L298N)". En este artículo se usaba PWM para regular la velocidad de los motores DC pero sigue siendo válido para controlar el brillo de los LEDs.
 
 # Programa Arduino
 
