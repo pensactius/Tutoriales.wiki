@@ -150,5 +150,98 @@ En este experimento usaremos Arduino para ajustar las intensidades de los LEDs r
 
 Para controlar los niveles usaremos tres potenciómetros, cualquier tipo sirve, siempre que el valor sea de al menos 10k.
 
-Usaremos 
 ![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Control%20LED%20RGB%20Con%20Pot.PNG)
+
+
+Usaremos resistencias de 220 ohm para los tres LEDs internos, aunque puedes ajustar los valores y usar valores diferentes para cada LED. Esto permitiría un control más preciso de las intensidades de cada LED. Busca las especificaciones de tu LED (probablemente encontrarás una en Internet) y aplica la fórmula mostrada anteriormente.
+
+Usaremos PWM para controlar la intensidad de los LEDs. Si necesitas un repaso de cómo funciona PWM echa un vistazo al artículo "[](../Control-de-Motores-DC-con-el-M%C3%B3dulo-L298N)". En este artículo se usaba PWM para regular la velocidad de los motores DC pero sigue siendo válido para controlar el brillo de los LEDs.
+
+# Programa Arduino
+
+Una vez está todo conectado habrá que cargar algún programa. Este es el _sketch_ que usaremos:
+
+```C++
+/*
+  Demostración LED RGB
+
+  RGB-led-pot-demo.ino
+
+  Control de un LED RGB usando tres potenciómetros.
+
+  Código original de dronebotworkshop.com
+  Modificado y adaptado por:
+  PensActius 2020
+  http://www.pensactius.cat
+
+*/
+
+// Constantes para los pines del LED
+const int LED_RED = 11;
+const int LED_GREEN = 10;
+const int LED_BLUE = 9;
+
+// Definición de los pines para los potenciómetros
+const int POT_RED = A0;
+const int POT_GREEN = A1;
+const int POT_BLUE = A2;
+
+// Variables para los valores de potenciómetros e intesidad de cada LED
+int redValue;
+int greenValue;
+int blueValue;
+
+//---------------------------------------------------------------------------
+// setup()
+//---------------------------------------------------------------------------
+void setup() 
+{
+  // Los pines del LED son SALIDAS
+  pinMode (LED_RED, OUTPUT);
+  pinMode (LED_GREEN, OUTPUT);
+  pinMode (LED_BLUE, OUTPUT);
+
+  // En placas Arduino UNO no es necesario especificar las entradas analógicas
+  // A0,A1,etc. porque únicamente funcionan como entradas.
+
+  // Configura puerto Serie
+  Serial.begin (9600);
+}
+
+//---------------------------------------------------------------------------
+// loop()
+//---------------------------------------------------------------------------
+void loop() 
+{
+  // Lee los valores de los potenciómetros
+  redValue = analogRead (POT_RED);
+  greenValue = analogRead (POT_GREEN);
+  blueValue = analogRead (POT_BLUE);
+
+  // Convierte los valores a rango de 0-255
+  redValue = map (redValue, 0, 1023, 0, 255);
+  greenValue = map (redValue, 0, 1023, 0, 255);
+  blueValue = map (blueValue, 0, 1023, 0, 255);
+
+  // Utiliza los valores calculados para establecer el color del LED RGB
+  setColor (redValue, greenValue, blueValue);
+
+  // Muestra los valores de color por el monitor serie
+  Serial.print("Red: ");
+  Serial.print(redValue);
+  Serial.print(" - Green: ");
+  Serial.print(greenValue);
+  Serial.print(" - Blue: ");
+  Serial.println(blueValue);
+}
+
+//---------------------------------------------------------------------------
+// setColor()
+//---------------------------------------------------------------------------
+void setcolor (int redValue, int greenValue, int blueValue) 
+{
+  analogWrite (LED_RED, redValue);
+  analogWrite (LED_GREEN, greenValue);
+  analogWrite (LED_BLUE, blueValue);
+}
+```
