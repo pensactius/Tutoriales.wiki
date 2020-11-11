@@ -311,8 +311,10 @@ En cuanto a alimentación usan 5V para cada LED Rojo, Verde y Azul y gasta unos 
 
 Para estimar la alimentación necesaria, multiplica el número de LEDs por 20 (o 60 si quieres mantener un margen de seguridad estricto), y luego divide por 1000. Por ejemplo:
 
+`
 60 NeoPixels x 20 mA / 1000 = 1.2 Amps mínimo
 60 NeoPixels x 60 mA / 1000 = 3.6 Amps mínimo
+`
 
 Ten en cuenta que cuando se alimenta Arduino desde el USB del ordenador, el pin `5V` puede proporcionar como mucho unos `400mA`, y si se alimenta por el conector de _barril_ externo unos 900mA. 
 
