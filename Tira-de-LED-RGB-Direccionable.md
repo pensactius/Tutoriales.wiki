@@ -1,8 +1,5 @@
 <img src="https://ae01.alicdn.com/kf/Hd0a246a02e2f45ada113529981d20df9G/Tira-de-luces-Led-direccionable-individualmente-1-5m-5V-WS2812B-WS2812-RGB-inteligente-tiras-de-p.jpg_Q90.jpg_.webp" width="640"/>
 
-
-# Tira de LEDs RGB Direccionable
-
 Hay otro tipo de tira de LEDs RGB muy popular, la llamada tira de LEDs RGB "direccionable" o "inteligente". Es posible que las hayas visto con el nombre "NeoPixels" que en realidad no es maś que el nombre que la compañía Adafruit ha dado a su línea de LEDs RGB direccionables.
 
 Estos LEDs direccionables usan un circuito integrado llamado WS2812 que se encarga de controlar los LEDs RGB. Los LEDs tienen este chip integrado en el mismo encapsulado.
