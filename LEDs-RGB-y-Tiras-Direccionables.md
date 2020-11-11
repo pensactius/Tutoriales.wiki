@@ -335,3 +335,98 @@ Hay dos posibles soluciones a este problema:
 * Reducir el voltaje de alimentación de la tira NeoPixels a un voltaje próximo (o igual) al del microcontrolador. Por ejemplo, podrías alimentar la tira a 3.3V en lugar de a 5V.
 
 * Usar un [level shifter](https://www.adafruit.com/product/1787) (o también [este otro](https://es.aliexpress.com/item/32848959234.html?spm=a2g0o.productlist.0.0.441e35e0KZzIgb&algo_pvid=d835fb83-f6e8-472c-9a7b-00cd22012aa5&algo_expid=d835fb83-f6e8-472c-9a7b-00cd22012aa5-12&btsid=0b0a555916050790299427559ecc59&ws_ab_test=searchweb0_0,searchweb201602_,searchweb201603_)) para _subir_ la señal del microcontrolador de 3.3V a 5V.
+
+# Programación con Arduino
+
+Hay a fecha de hoy un par de librerías muy comunes para controlar las tiras RGB direccionables:
+
+* La librería Adafruit NeoPixel - Sencilla para comenzar, pero para hacer transiciones de colores se compilca un poco el código.
+
+* La librería FastLED - Esta librería está ganando terreno por ser más eficiente y facilitar la programación de transiciones de colores. Es la librería que usaremos en este artículo.
+
+## Instalación FastLED
+
+La libería FastLED puede instalarse directamente desde el _Gestor de Librerías_ de Arduino.
+
+* Abre el IDE Arduino. Asegúrate de usar la versión 1.8 o superior.
+* Haz clic en el menú _Programa_ en la barra superior del menú.
+* Haz clic en el submenú _Incluir Librería / Administrar Bibliotecas_. Se abrirá el cuadro de diálogo _Gestor de Librerías_.
+* En el cuadro de texto _Filtre su búsqueda_ introduce el texto `fastled`.
+* Encontrarás la librería _FastLED by Daniel García_. A fecha de estas líneas la última versión es la 3.3.3. Haz clic en `Instalar`.
+* Cuando termine de instalarse haz clic en el botón Cerrar.
+
+# Ejemplo 1 - Uso básico
+
+EVamos a comenzar por ver cómo se usa de forma básica la librería para encender LEDs. Después ya pasaremos a ver algunos efectos. Usaremos sólamente 10 LEDs para mantenernos en márgenes seguros y poder conectarlo de forma sencilla directamente alimentado desde el pin `5V` de Arduino.
+
+```C++
+/*
+  Demostración LED RGB
+
+  FastLED-basico.ino
+
+  Uso básico de la librería FastLED para encender LEDs de forma secuencial.
+
+  Código original de dronebotworkshop.com
+  Modificado y adaptado por:
+  PensActius 2020
+  http://www.pensactius.cat
+
+*/
+
+// Incluye la librería necesaria FastLED
+#include <FastLED.h>
+
+// Pin al que está conectado la tira
+const int LED_PIN   7
+// Número de LEDs a controlar
+const int NUM_LEDS  8
+
+// Variable de tipo array de CRGB que almacenará las tres intensidades RGB
+// de cada LED.
+CRGB leds[NUM_LEDS];
+
+void setup()
+{
+  // Inicializa la librería asociando el array con la tira física según
+  // el modelo de chip a usar. En este caso, el chip WS2812.
+  FastLED.addLeds<WS2812, LED_PIN, GRB>(leds, NUM_LEDS);
+}
+
+void loop()
+{
+  // Asigna un color a cada LED y lo muestra de forma secuencial, con una
+  // pequeña pausa para ver el efecto de encendido progresivo.
+  leds[0] = CRGB(255, 0, 0);
+  FastLED.show();
+  delay(500);
+
+  leds[1] = CRGB(0, 255, 0);
+  FastLED.show();
+  delay(500);
+
+  leds[2] = CRGB(0, 0, 255);
+  FastLED.show();
+  delay(500);
+
+  leds[3] = CRGB(0, 128, 128);
+  FastLED.show();
+  delay(500);
+
+  leds[4] = CRGB(128, 128, 0);
+  FastLED.show();
+  delay(500);
+
+  leds[5] = CRGB(128, 0, 128);
+  FastLED.show();
+  delay(500);
+
+  leds[6] = CRGB(0, 255, 128);
+  FastLED.show();
+  delay(500);
+
+  leds[7] = CRGB(128, 128, 128);
+  FastLED.show();
+  delay(500);
+}
+```
