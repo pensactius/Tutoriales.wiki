@@ -321,13 +321,14 @@ Esto significa que si usas varios LEDs y la cantidad de corriente necesaria supe
 
 ![](https://cdn-learn.adafruit.com/assets/assets/000/030/892/large1024/leds_Wiring-Diagram.png?1456961114)
 
-## Recomendaciones de Buenas prácticas _(Extraído de [learn.adafruit.com](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices))_
+## Recomendaciones de Buenas prácticas 
+_(Extraído de [learn.adafruit.com](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices))_
 
 * Si se alimenta la tira con una fuente de alimentación externa, añade un condensador de unos 1000uF entre los terminales + y -. El condensador almacena los cambios repentinos de corriente consumidos por la tira.
 
 * Pon una resistencia entre 300 y 500 Ohm entre el pin de salida del microcontrolador y la entrada del primer LED de la tira. La resistencia debería estar al final del cable, lo más próximo posible a la tira de LEDs, no al microcontrolador. _Algunas tiras ya llevan incorporada esta resistencia; ante la duda, añádela, no hay problema por duplicarla_. Esta resistencia no es necesaria si no se usa alimentación externa.
 
-* Las tiras de LEDs que se alimentan a 5V **requieren** una señal a 5V. Si se usa un microcontrolador a 3.3V (como ESP o Raspberry) puede que la señal 3.3V no sea lo suficientemente "alta" como para que lo detecte como un '1' el chip de la tira. El chip WS2812 recomienda un mínimo del 70% de la alimentación de la tira.
+* Las tiras de LEDs que se alimentan a 5V **requieren** una señal a 5V. Si se usa un microcontrolador a 3.3V (como ESP8266/32 o Raspberry) puede que la señal 3.3V no sea lo suficientemente "alta" como para que lo detecte como un '1' el chip de la tira. El chip WS2812 recomienda un mínimo del 70% de la alimentación de la tira.
 
 Hay dos posibles soluciones a este problema:
 
