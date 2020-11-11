@@ -305,12 +305,31 @@ Cada LED RGB WS2812 tiene cuatro conexiones, igual que un LED RGB convencional. 
 Estas tiras se pueden controlar usando sólo un pin de la placa Arduino. Cada LED tiene en la tira tres conectores a cada lado, dos para alimentación y uno para datos. La **flecha indica el sentido** del flujo de datos. La salida de datos _Data Out_ del LED anterior está conectado con el _Data In_ del LED siguiente. Se puede cortar la tira al tamaño deseado, manteniendo (soldando cables) estas conexiones.
 
 _(Información extraída de [howtomechatronics.com](https://howtomechatronics.com/tutorials/arduino/how-to-control-ws2812b-individually-addressable-leds-using-arduino/))_
-
 ## Alimentación de una Tira de LEDs RGB
 
-En cuanto a alimentación usan 5V para cada LED Rojo, Verde y Azul y gasta unos 20mA cada uno. Esto significa un total de 60mA por cada LED a máximo brillo. Ten en cuenta que cuando se alimenta Arduino desde el USB del ordenador, el pin `5V` puede proporcionar como mucho unos `400mA`, y si se alimenta por el conector de _barril_ externo unos 900mA. 
+En cuanto a alimentación usan 5V para cada LED Rojo, Verde y Azul y gasta unos 20mA cada uno. Esto significa un total de 60mA por cada LED a máximo brillo. En un uso real, no obstante, es raro que los LEDs usen el máximo de intensidad. Cuando se mezclan colores y realizan animaciones la corriente consumida será bastante inferior. Aunque es imposible estimar el consumo absoluto para todos los casos, en general se puede considerar que de media consumen unos 20mA/LED.
+
+Para estimar la alimentación necesaria, multiplica el número de LEDs por 20 (o 60 si quieres mantener un margen de seguridad estricto), y luego divide por 1000. Por ejemplo:
+
+60 NeoPixels x 20 mA / 1000 = 1.2 Amps mínimo
+60 NeoPixels x 60 mA / 1000 = 3.6 Amps mínimo
+
+Ten en cuenta que cuando se alimenta Arduino desde el USB del ordenador, el pin `5V` puede proporcionar como mucho unos `400mA`, y si se alimenta por el conector de _barril_ externo unos 900mA. 
 
 Esto significa que si usas varios LEDs y la cantidad de corriente necesaria supera los valores mencionados anteriormente, **deberás usar una fuente externa de 5V**. En este caso deberás conectar los dos `Ground` entre sí (lo que se conoce como conectarlas en _Ground Común_)
 
 ![](https://howtomechatronics.com/wp-content/uploads/2018/01/How-to-Connect-WS2812B-LEDs-and-Arduino-Circuit-Schematic-1024x410.png)
 
+* Buenas prácticas _(Extraído de [learn.adafruit.com](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices))_
+
+* Si se alimenta la tira con una fuente de alimentación externa, añade un condensador de unos 1000uF entre los terminales + y -. El condensador almacena los cambios repentinos de corriente consumidos por la tira.
+
+* Pon una resistencia entre 300 y 500 Ohm entre el pin de salida del microcontrolador y la entrada del primer LED de la tira. La resistencia debería estar al final del cable, lo más próximo posible a la tira de LEDs, no al microcontrolador. _Algunas tiras ya llevan incorporada esta resistencia; ante la duda, añádela, no hay problema por duplicarla_. Esta resistencia no es necesaria si no se usa alimentación externa.
+
+* Las tiras de LEDs que se alimentan a 5V **requieren** una señal a 5V. Si se usa un microcontrolador a 3.3V (como ESP o Raspberry) puede que la señal 3.3V no sea lo suficientemente "alta" como para que lo detecte como un '1' el chip de la tira. El chip WS2812 recomienda un mínimo del 70% de la alimentación de la tira.
+
+Hay dos posibles soluciones a este problema:
+
+* Reducir el voltaje de alimentación de la tira NeoPixels a un voltaje próximo (o igual) al del microcontrolador. Por ejemplo, podrías alimentar la tira a 3.3V en lugar de a 5V.
+
+* Usar un [level shifter](https://www.adafruit.com/product/1787) (o también [este otro](https://es.aliexpress.com/item/32848959234.html?spm=a2g0o.productlist.0.0.441e35e0KZzIgb&algo_pvid=d835fb83-f6e8-472c-9a7b-00cd22012aa5&algo_expid=d835fb83-f6e8-472c-9a7b-00cd22012aa5-12&btsid=0b0a555916050790299427559ecc59&ws_ab_test=searchweb0_0,searchweb201602_,searchweb201603_)) para _subir_ la señal del microcontrolador de 3.3V a 5V.
