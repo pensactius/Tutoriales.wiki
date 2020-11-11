@@ -1,6 +1,6 @@
 _(Información extraída de [DroneBot Workshop](https://dronebotworkshop.com/rgb-leds/))_
 
-![](https://cdn.sparkfun.com//assets/parts/6/5/5/7/11120-Diffused_LED_-_RGB_10mm-01.jpg)
+<img src="https://cdn.sparkfun.com//assets/parts/6/5/5/7/11120-Diffused_LED_-_RGB_10mm-01.jpg" width="400"/>
 
 # Introducción
 
