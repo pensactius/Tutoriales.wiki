@@ -311,18 +311,17 @@ En cuanto a alimentación usan 5V para cada LED Rojo, Verde y Azul y gasta unos 
 
 Para estimar la alimentación necesaria, multiplica el número de LEDs por 20 (o 60 si quieres mantener un margen de seguridad estricto), y luego divide por 1000. Por ejemplo:
 
-`
-60 NeoPixels x 20 mA / 1000 = 1.2 Amps mínimo
-60 NeoPixels x 60 mA / 1000 = 3.6 Amps mínimo
-`
+`60 NeoPixels x 20 mA / 1000 = 1.2 Amps mínimo`
+
+`60 NeoPixels x 60 mA / 1000 = 3.6 Amps mínimo`
 
 Ten en cuenta que cuando se alimenta Arduino desde el USB del ordenador, el pin `5V` puede proporcionar como mucho unos `400mA`, y si se alimenta por el conector de _barril_ externo unos 900mA. 
 
 Esto significa que si usas varios LEDs y la cantidad de corriente necesaria supera los valores mencionados anteriormente, **deberás usar una fuente externa de 5V**. En este caso deberás conectar los dos `Ground` entre sí (lo que se conoce como conectarlas en _Ground Común_)
 
-![](https://howtomechatronics.com/wp-content/uploads/2018/01/How-to-Connect-WS2812B-LEDs-and-Arduino-Circuit-Schematic-1024x410.png)
+![](https://cdn-learn.adafruit.com/assets/assets/000/030/892/large1024/leds_Wiring-Diagram.png?1456961114)
 
-* Buenas prácticas _(Extraído de [learn.adafruit.com](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices))_
+## Recomendaciones de Buenas prácticas _(Extraído de [learn.adafruit.com](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices))_
 
 * Si se alimenta la tira con una fuente de alimentación externa, añade un condensador de unos 1000uF entre los terminales + y -. El condensador almacena los cambios repentinos de corriente consumidos por la tira.
 
