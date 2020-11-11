@@ -1,5 +1,5 @@
 * Displays
-  * [LEDs RGB y Tiras Direccionables](LED-RGB)
+  * [LED RGB](LED-RGB)
   * [Tira de LED RGB Direccionable](Tira-de-LED-RGB-Direccionable)
   * <a href="Display-Oled-SPI-Intro">Display Oled SPI - Introducción (En construcción)</a>
   * <a href="Display-Oled-SPI-Fuentes-y-simbolos">Display Oled SPI - Fuentes y símbolos</a>
