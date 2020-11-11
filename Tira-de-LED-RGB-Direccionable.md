@@ -197,7 +197,7 @@ En la función _loop_ asignamos un color a cada elemento del array y lo mostramo
 
 Para asignar una _tripleta_ de valores RGB usamos la función 
 
-`CRGB(valorRojo, valorVerde, valorRojo)`
+`CRGB(valorRojo, valorVerde, valorAzul)`
 
 Siendo estrictos, no es una función sino una llamada al _Constructor_ del objeto _CRGB_. Esta llamada crea un objeto de tipo CRGB con los valores indicados para cada componente.
 
