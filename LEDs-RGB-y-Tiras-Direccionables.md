@@ -286,6 +286,10 @@ Hay otro tipo de tira de LEDs RGB muy popular, la llamada tira de LEDs RGB "dire
 
 Estos LEDs direccionables usan un circuito integrado llamado WS2812 que se encarga de controlar los LEDs RGB. Los LEDs tienen este chip integrado en el mismo encapsulado.
 
+_(Imágen extraída de [howtomechatronics.com](https://howtomechatronics.com/tutorials/arduino/how-to-control-ws2812b-individually-addressable-leds-using-arduino/))_
+
+![](https://howtomechatronics.com/wp-content/uploads/2018/01/WS2812B-LED-Driver-IC-5050-RGB-LED-768x432.jpg)
+
 Cada LED RGB WS2812 tiene cuatro conexiones, igual que un LED RGB convencional. Pero a diferencia de un LED convencional no exponen los elementos RGB de forma directa, sino de la siguiente forma:
 
 * `Data In` - Entrada bien desde el microcontrolador o desde el LED anterior en la cadena
@@ -296,5 +300,17 @@ Cada LED RGB WS2812 tiene cuatro conexiones, igual que un LED RGB convencional. 
 
 * `Data Out` - Salida que se conecta al siguiente LED de la cadena.
 
+![](https://microcontrollerslab.com/wp-content/uploads/2020/02/NeoPixel-LEDs-with-WS812.jpg)
 
+Estas tiras se pueden controlar usando sólo un pin de la placa Arduino. Cada LED tiene en la tira tres conectores a cada lado, dos para alimentación y uno para datos. La **flecha indica el sentido** del flujo de datos. La salida de datos _Data Out_ del LED anterior está conectado con el _Data In_ del LED siguiente. Se puede cortar la tira al tamaño deseado, manteniendo (soldando cables) estas conexiones.
+
+_(Información extraída de [howtomechatronics.com](https://howtomechatronics.com/tutorials/arduino/how-to-control-ws2812b-individually-addressable-leds-using-arduino/))_
+
+## Alimentación de una Tira de LEDs RGB
+
+En cuanto a alimentación usan 5V para cada LED Rojo, Verde y Azul y gasta unos 20mA cada uno. Esto significa un total de 60mA por cada LED a máximo brillo. Ten en cuenta que cuando se alimenta Arduino desde el USB del ordenador, el pin `5V` puede proporcionar como mucho unos `400mA`, y si se alimenta por el conector de _barril_ externo unos 900mA. 
+
+Esto significa que si usas varios LEDs y la cantidad de corriente necesaria supera los valores mencionados anteriormente, **deberás usar una fuente externa de 5V**. En este caso deberás conectar los dos `Ground` entre sí (lo que se conoce como conectarlas en _Ground Común_)
+
+![](https://howtomechatronics.com/wp-content/uploads/2018/01/How-to-Connect-WS2812B-LEDs-and-Arduino-Circuit-Schematic-1024x410.png)
 
