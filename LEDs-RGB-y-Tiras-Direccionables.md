@@ -378,9 +378,9 @@ EVamos a comenzar por ver cómo se usa de forma básica la librería para encend
 #include <FastLED.h>
 
 // Pin al que está conectado la tira
-const int LED_PIN   7
+const int LED_PIN = 7;
 // Número de LEDs a controlar
-const int NUM_LEDS  8
+const int NUM_LEDS = 8;
 
 // Variable de tipo array de CRGB que almacenará las tres intensidades RGB
 // de cada LED.
