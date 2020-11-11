@@ -85,7 +85,7 @@ Vamos a comenzar por ver cómo se usa de forma básica la librería para encende
 
   Uso básico de la librería FastLED para encender LEDs de forma secuencial.
 
-  Código original de dronebotworkshop.com
+  Código original de howtomechatronics.com
   Modificado y adaptado por:
   PensActius 2020
   http://www.pensactius.cat
