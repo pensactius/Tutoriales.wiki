@@ -1,5 +1,6 @@
 * Displays
-  * <a href="LEDs-RGB-y-Tiras-Direccionables">LEDs RGB y Tiras Direccionables</a>
+  * [LEDs RGB y Tiras Direccionables](../../wiki/LEDs-RGB-y-Tiras-Direccionables)
+  * [Tira de LED RGB Direccionable](../../wiki/Tira-de-LED-RGB-Direccionable)
   * <a href="Display-Oled-SPI-Intro">Display Oled SPI - Introducción (En construcción)</a>
   * <a href="Display-Oled-SPI-Fuentes-y-simbolos">Display Oled SPI - Fuentes y símbolos</a>
   * <a href="Display-16x2-Character-LCD">LCD 16x2 Caracteres</a>
