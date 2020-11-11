@@ -75,7 +75,7 @@ La libería FastLED puede instalarse directamente desde el _Gestor de Librerías
 
 # Ejemplo 1 - Uso básico
 
-EVamos a comenzar por ver cómo se usa de forma básica la librería para encender LEDs. Después ya pasaremos a ver algunos efectos. Usaremos sólamente 10 LEDs para mantenernos en márgenes seguros y poder conectarlo de forma sencilla directamente alimentado desde el pin `5V` de Arduino.
+Vamos a comenzar por ver cómo se usa de forma básica la librería para encender LEDs. Después ya pasaremos a ver algunos efectos. Usaremos sólamente 10 LEDs para mantenernos en márgenes seguros y poder conectarlo de forma sencilla directamente alimentado desde el pin `5V` de Arduino.
 
 ```C++
 /*
@@ -148,3 +148,70 @@ void loop()
   delay(500);
 }
 ```
+
+En primer lugar incluímos la librería _FastLED_ que nos dará acceso a todas las funciones y estructuras de datos disponibles para el control de la tira.
+
+```C++
+// Incluye la librería necesaria FastLED
+#include <FastLED.h>
+```
+
+A continuación definimos un par de constantes, una para indicar en qué pin está conectada la tira de LEDs (_Data In_) y otra para indicar cuántos LEDs queremos controlar como máximo.
+
+```C++
+// Pin al que está conectado la tira
+const int LED_PIN = 7;
+// Número de LEDs a controlar
+const int NUM_LEDS = 8;
+```
+
+Usamos una variable de tipo array de CRGB para controlar las intensidades de los tres componentes RGB de cada LED. 
+
+El tipo de datos CRGB es un objeto definido en la librería _FastLED_ que permite manipular los componentes Rojo, Verde y Azul de cada LED usando el modelo de color RGB. En el modelo RGB se usa un valor de 0 a 255 en cada componente para obtener el color deseado. Aunque el modelo RGB es intuitivo y muy extendido, no es el único. La librería FastLED soporta el modelo HSV - Hue (Matiz), Saturation (Saturación), Value (Brillo) - que es más cómodo para realizar transiciones de color suaves.
+
+Los arrays son estructuras de datos que contiene una serie de elementos del mismo tipo. A nivel de memoria, los arrays se caracterizan porque se guardan de forma contigua (uno al lado del otro) en memoria. Desde el punto de vista lógico se puede ver como un conjunto de elementos ordenados en fila (o filas y columnas si tuviera dos dimensiones). 
+
+Un array se define indicando su tipo de datos (CRGB en este caso) y el número de elementos que contendrá.
+
+```C++
+// Variable de tipo array de CRGB que almacenará las tres intensidades RGB
+// de cada LED.
+CRGB leds[NUM_LEDS];
+```
+
+En la función _setup_ inicializamos la librería indicando varios parámetros:
+
+* Chip controlador de la tira de leds (WS2812)
+* Pin de Arduino al que está conectado _Data In_ (LED_PIN) 
+* Orden RGB interno de la tira (GRB). Si los colores no son correctos prueba con RGB.
+* Array que almacena los valores RGB de cada LED (leds)
+* Número máximo de LEDs a controlar
+
+```C++
+  // Inicializa la librería asociando el array con la tira física según
+  // el modelo de chip a usar. En este caso, el chip WS2812.
+  FastLED.addLeds<WS2812, LED_PIN, GRB>(leds, NUM_LEDS);
+```
+
+En la función _loop_ asignamos un color a cada elemento del array y lo mostramos en la tira de LEDs. Para cambiar el color de un LED asignamos un valor al elemento correspondiente del array. Cada elemento de un array tiene un índice asociado, empezando por 0. De manera que el primer elemento de `leds` es `leds[0]` el segundo elemento es `leds[1]` y así hasta el último que sería `leds[7]` ya que nuestro array tiene 8 elementos en total.
+
+Para asignar una _tripleta_ de valores RGB usamos la función 
+
+`CRGB(valorRojo, valorVerde, valorRojo)`
+
+Siendo estrictos, no es una función sino una llamada al _Constructor_ del objeto _CRGB_. Esta llamada crea un objeto de tipo CRGB con los valores indicados para cada componente.
+
+Aunque cambiemos los valores del array no se verá reflejado en la tira de leds. El array no es más que una _abstracción_ del mundo físico. Para ver por la tira de leds los colores que hemos guardado en el array usamos el método _FastLED.show()_.
+
+Finalmente hacemos una pequeña pausa para ver cómo se iluminan los LEDs progresivamente. Sin esta pausa no nos daría tiempo a ver como se iluminan de uno en uno y sólo veríamos todos los leds iluminados.
+
+```C++
+  // Asigna un color a cada LED y lo muestra de forma secuencial, con una
+  // pequeña pausa para ver el efecto de encendido progresivo.
+  leds[0] = CRGB(255, 0, 0);
+  FastLED.show();
+  delay(500);
+  
+  ... 
+
+  ```
