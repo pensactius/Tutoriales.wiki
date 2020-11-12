@@ -1,5 +1,3 @@
-Tira de LEDs RGB Direccionables
-
 MicroPython permite controlar tiras de leds RGB direccionables tipo _NeoPixels_ directamente. Veamos algunos ejemplos sencillos.
 
 ```python
