@@ -134,3 +134,60 @@ Conecta la placa al USB del ordenador. Para probar la instalación, hay que deci
 * Teclea el comando **help()** en el intérprete y deberías ver que éste te responde:
 
 ![](https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/01/thonny-help.png?w=621&quality=100&strip=all&ssl=1)
+
+Si ha respondido, todo funciona correctamente. Probemos a enviar más comandos.
+
+Escribe lo siguiente en el intérprete de MicroPython para encender el LED interno de la placa
+
+```Python
+from machine import Pin
+Pin(2, Pin.OUT).value(1)
+```
+
+![](https://i2.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/01/thonny-light-up-led.png?w=621&quality=100&strip=all&ssl=1)
+
+Si usas una placa ESP8266 la lógica para encender el LED interno de la placa está invertida, deberías escribir lo siguiente:
+
+```Python
+from machine import Pin
+Pin(2, Pin.OUT).value(0)
+```
+
+Si todo va bien, el LED interno de la placa se debería encender.
+
+¡Felicidades! ¡La instalación de MicroPython ha sido todo un éxito!
+
+# Vistazo Rápido a Thonny IDE
+_([Información extraída de randomnerdtutorials.com](https://randomnerdtutorials.com/getting-started-thonny-micropython-python-ide-esp32-esp8266/))_
+
+Si has llegado hasta aquí deberías tener:
+
+* Thonny IDE instalado en tu ordenador
+* ESP32/ESP8266 con el _firmware_ de MicroPython
+
+Abre el editor Thonny IDE. Hay dos partes diferenciadas: el **Editor** y el **Shell/Intérprete MicroPython**:
+
+![](https://i1.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/01/thonny-ide-Copy.png?resize=527%2C416&quality=100&strip=all&ssl=1)
+
+* La sección del **Editor** es dónde escribes el código y editas los ficheros de python _.py_. Se pueden abrir múltiples archivos al mismo tiempo y el editor abrirá una pestaña nueva para cada uno.
+
+* En el **Shell/Intérprete MicroPython** se pueden ejecutar comandos que se _interpretan_ inmediatamente por la placa ESP sin necesidad de cargar ficheros a la placa. Puedes usar esta zona para probar comandos para probar una idea de forma rápida. Esta sección también muestra información sobre el estado de ejecución de programas, errores de carga, de sintaxis, muestra mensajes, etc. 
+
+# Ejecución de Tu Primer Programa
+
+Para familiarizarte con el proceso de escribir un programa y ejecutarlo en la placa ESP32/ESP8266, vamos a crear un _script_ muy sencillo que hará parpadear el LED interno de la placa ESP8266 o ESP32.
+
+** Creación del archivo main.py en la placa
+
+* Cuando abres el editor Thonny IDE por primera vez se muestra un archivo llamado _untitled_ (sin nombre). Clica el icono de guardar, Thonny IDE nos preguntará dónde queremos guardar: en nuestro ordenador o en la placa ESP32/ESP8266. 
+
+Vamos a guardar el archivo directamente en la placa. Para ello pulsamos en _MicroPython Device_
+
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Thonny_Save_Where.PNG)
+
+Nos preguntará ahora el nombre del archivo, lo llamaremos _main.py_
+
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Thonny_Save_Name.PNG?raw=true)
+
+
+
