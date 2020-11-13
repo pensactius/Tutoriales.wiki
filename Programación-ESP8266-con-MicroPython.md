@@ -120,5 +120,8 @@ Conecta la placa al USB del ordenador. Para probar la instalación, hay que deci
 * Ve a **Tools > Options** y selecciona la pestaña **Interpreter**.
 
 * Selecciona **MicroPython (ESP8266)** o **MicroPython (ESP32)** dependiendo del modelo que estés usando.
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_Interpreter.PNG)
 
-* 
+* A continuación debes seleccionar el puerto al que está conectada la placa:
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_Port.PNG)
+
