@@ -67,3 +67,59 @@ Y cargar el firmware usando:
 `esptool.py --port /dev/ttyUSB0 --baud 460800 write_flash --flash_size=detect 0 esp8266-20200911-v1.13.bin`
 
 Probablemente deberás cambiar el "puerto" dependiendo del puerto USB al que hayas conectado la placa y el  Sistema Operativo (en Windows será algo como COM3 o COM4, etc.). También puede que debas reducir la velocidad de transferencia "--baud" si obtienes errores al cargar el firmware (i.e. reducir a 115200). El nombre y ruta del archivo de firmware también debe coincidir con el que tengas.
+
+# Instalación del Editor Thonny Python
+
+La forma más sencilla de comenzar a programar en MicroPython con la placa ESP8266 o ESP32 es usando el editor Thonny IDE. Aunque hay otras maneras de programar en MicroPython, mi experiencia con Thonny IDE ha sido de las más fáciles para comenzar.
+
+Este editor permite programar en python _normal_ para ordenadores, para raspberry y también en MicroPython para ESP8266 y ESP32. Lo mejor de todo es que conecta con la placa automáticamente y de forma transparente.
+
+## Instalación
+
+_(imágenes extraídas de randomnerdtutorials.com)_
+
+La forma más sencilla de instalar el editor en Windows es descargándolo desde la propia página web:
+
+* Navega a la web [https://thonny.org](https://thonny.org)
+
+* Descarga la versión para Windows:
+
+![](https://i1.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/01/thonny-download-f.png?w=750&quality=100&strip=all&ssl=1)
+
+* Ejecuta el fichero _.exe_ descargado:
+
+![](https://i1.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/01/0-Install-Thonny-Windows.png?w=466&quality=100&strip=all&ssl=1)
+
+* Sigue las instrucciones de instalación. Simplemente pulsa _Next_.
+
+* Una vez instalado abre el editor Thonny IDE. Se debería abrir una ventana como la que se muestra:
+![](https://i2.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/01/8-Install-Thonny-Windows.png?resize=768%2C672&quality=100&strip=all&ssl=1)
+
+
+## Alternativa de Instalación
+
+Como alternativa, si tienes python3 instalado, se puede instalar Thonny IDE usando el gestor de paquetes de python _pip3_:
+
+`sudo pip3 install thonny`
+
+El propio gestor de paquetes _pip3_ se encargará de buscar la aplicación e instalarla así como sus dependencias.
+
+Si lo instalas así es probable que no aparezca ningún icono de aplicación. La forma de abrirlo será usando una _ventana de terminal_ y escribir:
+
+`thonny`
+
+Entonces debería abrirse la aplicación Thonny IDE.
+
+# Comprobación de la Instalación
+
+---
+**Importante:**antes de comprobar la instalación, la placa ESP8266/ESP32 debe tener el _firmware_ de MicroPython ya instalado como se ha explicado anteriormente.
+---
+
+Conecta la placa al USB del ordenador. Para probar la instalación, hay que decirle a Thonny que queremos ejecutar el intérprete de MicroPython que hay instalado en la placa.
+
+* Ve a **Tools > Options** y selecciona la pestaña **Interpreter**.
+
+* Selecciona **MicroPython (ESP8266)** o **MicroPython (ESP32)** dependiendo del modelo que estés usando.
+
+* 
