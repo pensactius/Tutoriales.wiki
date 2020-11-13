@@ -24,7 +24,7 @@ A continuación creamos un objeto de tipo _NeoPixel_ que permitirá controlar lo
 np = neopixel.NeoPixel(machine.Pin(4), 8)
 ```
 
-Accedemos a cada LED mediante su índice correspondiente (comenzando por 0) y asignamos el color deseado mediante una _tupla_ con los tres valores RGB.
+Accedemos a cada LED mediante su índice correspondiente (comenzando por 0) y asignamos el color deseado mediante una _tupla_ con los tres valores RGB. 
 
 ```python
 np[0] = (255, 0, 0)     # primer led rojo, máximo brillo
