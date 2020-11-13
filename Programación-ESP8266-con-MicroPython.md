@@ -120,10 +120,17 @@ Conecta la placa al USB del ordenador. Para probar la instalación, hay que deci
 * Ve a **Tools > Options** y selecciona la pestaña **Interpreter**.
 
 * Selecciona **MicroPython (ESP8266)** o **MicroPython (ESP32)** dependiendo del modelo que estés usando.
+
 ![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_Interpreter.PNG)
 
 * A continuación debes seleccionar el puerto al que está conectada la placa:
+
 ![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_Port_ESP.PNG)
 
+* El editor Thonny IDE debería estar ahora conectado a la placa y deberías ver el _prompt_ desde el intérprete de comandos.
 
+![](https://i2.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/01/3-thonny-ide-window-generic-micropython.png?w=690&quality=100&strip=all&ssl=1)
 
+* Teclea el comando **help()** en el intérprete y deberías ver que éste te responde:
+
+![](https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/01/thonny-help.png?w=621&quality=100&strip=all&ssl=1)
