@@ -112,9 +112,8 @@ Entonces debería abrirse la aplicación Thonny IDE.
 
 # Comprobación de la Instalación
 
----
-**Importante:**antes de comprobar la instalación, la placa ESP8266/ESP32 debe tener el _firmware_ de MicroPython ya instalado como se ha explicado anteriormente.
----
+**Importante:** antes de comprobar la instalación, la placa ESP8266/ESP32 debe tener el _firmware_ de MicroPython ya instalado como se ha [explicado anteriormente](https://github.com/pensactius/Tutoriales/wiki/Programaci%C3%B3n-ESP8266-con-MicroPython/_edit#cargar-el-firmware).
+***
 
 Conecta la placa al USB del ordenador. Para probar la instalación, hay que decirle a Thonny que queremos ejecutar el intérprete de MicroPython que hay instalado en la placa.
 
