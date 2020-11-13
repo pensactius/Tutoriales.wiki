@@ -123,5 +123,7 @@ Conecta la placa al USB del ordenador. Para probar la instalación, hay que deci
 ![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_Interpreter.PNG)
 
 * A continuación debes seleccionar el puerto al que está conectada la placa:
-![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_Port.PNG)
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_Port_ESP.PNG)
+
+
 
