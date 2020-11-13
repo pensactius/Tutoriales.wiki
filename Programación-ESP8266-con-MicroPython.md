@@ -177,7 +177,7 @@ Abre el editor Thonny IDE. Hay dos partes diferenciadas: el **Editor** y el **Sh
 
 Para familiarizarte con el proceso de escribir un programa y ejecutarlo en la placa ESP32/ESP8266, vamos a crear un _script_ muy sencillo que hará parpadear el LED interno de la placa ESP8266 o ESP32.
 
-** Creación del archivo main.py en la placa
+## Creación del archivo main.py en la placa
 
 * Cuando abres el editor Thonny IDE por primera vez se muestra un archivo llamado _untitled_ (sin nombre). Clica el icono de guardar, Thonny IDE nos preguntará dónde queremos guardar: en nuestro ordenador o en la placa ESP32/ESP8266. 
 
