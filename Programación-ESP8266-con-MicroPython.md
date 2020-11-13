@@ -171,7 +171,7 @@ Abre el editor Thonny IDE. Hay dos partes diferenciadas: el **Editor** y el **Sh
 
 * La sección del **Editor** es dónde escribes el código y editas los ficheros de python _.py_. Se pueden abrir múltiples archivos al mismo tiempo y el editor abrirá una pestaña nueva para cada uno.
 
-* En el **Shell/Intérprete MicroPython** se pueden ejecutar comandos que se _interpretan_ inmediatamente por la placa ESP sin necesidad de cargar ficheros a la placa. Puedes usar esta zona para probar comandos para probar una idea de forma rápida. Esta sección también muestra información sobre el estado de ejecución de programas, errores de carga, de sintaxis, muestra mensajes, etc. 
+* En el **Shell/Intérprete MicroPython** se pueden ejecutar comandos que se _interpretan_ inmediatamente por la placa ESP sin necesidad de cargar ficheros a la placa. Puedes usar esta zona para probar comandos o una idea de forma rápida. Esta sección también muestra información sobre el estado de ejecución de programas, errores de carga, de sintaxis, muestra mensajes, etc. 
 
 # Ejecución de Tu Primer Programa
 
