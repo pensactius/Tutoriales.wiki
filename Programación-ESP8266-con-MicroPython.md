@@ -189,5 +189,36 @@ Nos preguntará ahora el nombre del archivo, lo llamaremos _main.py_
 
 ![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Thonny_Save_Name.PNG?raw=true)
 
+El editor debería tener ahora una pestaña llamada _main.py_. A la izquierda en _Files_ se muestra los archivos que hay ahora en la placa ESP32/ESP8266 y los archivos locales en tu ordenador.
 
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_Main.PNG)
+
+El código que usaremos para parpadear el LED es el siguiente:
+
+```python
+from machine import Pin
+from time import sleep_ms
+
+led = Pin(2, Pin.OUT)
+
+while True:
+  led.value (not led.value())
+  sleep_ms (250)
+```
+
+## Ejecutar el programa
+
+Para ejecutar el programa basta con pulsar el botón _Run Current Script_ (el botón verde) o pulsar _F5_. Esto ejecutará el script directamente en el ESP32/ESP8266. Si aún no hemos guardado el archivo, Thonny IDE nos preguntará dónde guardarlo como se explicó en el apartado anterior.
+
+Para detener la ejecución del programa pulsa el botón _Stop_. 
+
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/ThonnyIde_RunStop.PNG)
+
+Con el programa detenido prueba a _resetear_ la placa: pulsa el botón `EN` (ESP32) o `RST` (ESP8266). Verás que el LED empieza a parpadear.
+
+***
+**Nota:** En mis pruebas he visto que si reinicias la placa mientras IDE Thonny está ejecutando el programa _main.py_ el editor se vuelve inestable y comienza a dar errores. Asegúrate de parar cualquier programa en ejecución pulsando el botón _Stop_.
+***
+
+Al arrancar MicroPython en placas ESP8266, ejecuta el contenido del archivo _boot.py_ y a continuación, el archivo _main.py_. Es por eso que, al reiniciar la placa ESP8266, se ejecuta el programa _main.py_ y el LED comienza a parpadear.
 
