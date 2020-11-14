@@ -16,6 +16,7 @@
   
 * Programación ESP32
   * <a href="ESP32-Introduccion">Introducción a ESP32</a>
+  * [Tira de LED RGB Direccionable con MicroPython](wiki/Tira-de-LED-RGB-Direccionable-con-MicroPython)
   * <a href="Usando WiFi">Usando WiFi</a>
   * <a href="Obtener-la-hora-desde-Internet">Obtener la hora desde Internet</a>
   
