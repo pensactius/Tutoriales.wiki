@@ -66,6 +66,10 @@ Y cargar el firmware usando:
 
 `esptool.py --port /dev/ttyUSB0 --baud 460800 write_flash --flash_size=detect 0 esp8266-20200911-v1.13.bin`
 
+Es posible que no reconozca directamente el comando `esptool.py`. Si es así, prueba a ejecutarlo de esta manera:
+
+`python -m esptool.py --port /dev/ttyUSB0 --baud 460800 write_flash --flash_size=detect 0 esp8266-20200911-v1.13.bin`
+
 Probablemente deberás cambiar el "puerto" dependiendo del puerto USB al que hayas conectado la placa y el  Sistema Operativo (en Windows será algo como COM3 o COM4, etc.). También puede que debas reducir la velocidad de transferencia "--baud" si obtienes errores al cargar el firmware (i.e. reducir a 115200). El nombre y ruta del archivo de firmware también debe coincidir con el que tengas.
 
 # Instalación del Editor Thonny Python
