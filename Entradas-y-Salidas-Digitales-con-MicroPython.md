@@ -1,11 +1,12 @@
 _Información extraída de [RANDOM NERD TUTORIALS](https://randomnerdtutorials.com/esp32-esp8266-digital-inputs-digital-outputs-micropython/)_
+
 En este tutorial veremos cómo controlar los GPIOs del ESP8266 y ESP32 como entradas y salidas digitales usando MicroPython. Como ejemplo, veremos cómo leer el valor de un pulsador y encender un led.
 
 ## Pre-requisitos
 
 Para seguir este tutorial se asume que el firmware de MicroPython ya está instalado en la placa ESP8266 o ESP32. También necesitarás un editor y herramienta para cargar el código a la placa. Para más información lee este artículo:
 
-* [Programación ESP8266 con MicroPytho](https://github.com/pensactius/Tutoriales/wiki/Programaci%C3%B3n-ESP8266-con-MicroPython)
+* [Programación ESP8266 con MicroPython](https://github.com/pensactius/Tutoriales/wiki/Programaci%C3%B3n-ESP8266-con-MicroPython)
 
 # Resumen del Proyecto
 
