@@ -52,7 +52,7 @@ Si tienes una placa con conector USB y conversor USB-serie integrado, con los pi
 
 En esta sección describiré los pasos que he usado en mi versión de NodeMCU. Para maximizar las opciones de éxito a la hora de subir el firmware es recomendable __primero borrar toda la flash__ del dispositivo __antes de subir el firmware de MicroPython__.
 
-Utilizaremos la herramienta _esptool.py_ para subir el firmware a la placa. Puedes encontrar esta herramienta en [https://github.com/espressif/esptool/](https://github.com/espressif/esptool), or instalarla usando pip (deberás tener Python instalado antes en tu ordenador):
+Utilizaremos la herramienta _esptool.py_ para subir el firmware a la placa. Puedes encontrar esta herramienta en [https://github.com/espressif/esptool/](https://github.com/espressif/esptool), o instalarla usando pip (deberás tener Python instalado antes en tu ordenador):
 
 `pip install esptool`
 
