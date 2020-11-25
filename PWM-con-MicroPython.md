@@ -56,7 +56,7 @@ Aquí está el script que cambia el brillo del LED con el tiempo aumentando el c
 #
 
 from machine import Pin, PWM
-from time import sleep
+from time import sleep_ms
 
 frequency = 5000
 led = PWM(Pin(5), frequency)
@@ -64,7 +64,7 @@ led = PWM(Pin(5), frequency)
 while True:
   for duty_cycle in range(0, 1024):
     led.duty(duty_cycle)
-    sleep(0.005)
+    sleep_ms(5)
 
 ```
 
@@ -101,7 +101,7 @@ Dentro del bucle **`while`**, creamos un bucle **`for`** que aumenta el ciclo de
 ```Python
 for duty_cycle in range(0, 1024):
     led.duty(duty_cycle)
-    sleep(0.005)
+    sleep_ms(5)
 ```
 
 La función **`range()`** tiene la siguiente sintaxis:
