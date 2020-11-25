@@ -13,7 +13,7 @@ La siguiente figura ilustra la técnica del PWM usando varios ciclos de trabajo 
 ![](https://lastminuteengineers.com/wp-content/uploads/arduino/Pulse-Width-Modulation-PWM-Technique-with-Duty-Cycles.png)
 
 # Prerrequisitos
-Para seguir este tutorial, debes tener instalado el firmware MicroPython en la placas ESP32 o ESP8266. También necesitas un IDE para escribir y cargar el código en su tablero. Sugerimos usar Thonny IDE como se explica en
+Para seguir este tutorial, debes tener instalado el firmware MicroPython en la placas ESP32 o ESP8266. También necesitas un IDE para escribir y cargar el código a la placa. Sugerimos usar Thonny IDE como se explica en
 
 * [Programación ESP8266 con MicroPython](Programaci%C3%B3n-ESP8266-con-MicroPython)
 
