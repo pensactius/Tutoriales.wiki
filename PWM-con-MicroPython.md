@@ -24,7 +24,7 @@ Para este ejemplo, conecta un LED a la placa ESP. Conectaremos el LED al **`GPIO
 # Materiales necesarios
 Aquí hay una lista de los materiales que necesitarás para construir el circuito:
 
-* ESP32  o  ESP8266  (por ejemplo NodeMCU, WeMos D1 Mini (ESP8266) o ESP32 WROOM)
+* ESP32 (ESP32-DEVKITC-32) o ESP8266 (NodeMCU, WeMos D1 Mini)
 * LED de 5 mm
 * Resistencia de 220 ó 330 ohmios
 * Protoboard
