@@ -6,7 +6,7 @@ PWM es una técnica en la que se ajusta la media del voltaje de entrada enviando
 
 La media del voltaje es proporcional al ancho de los pulsos, conocido como _ciclo de trabajo_ (duty cycle en inglés).
 
-Cuanto mayor sea el ciclo de trabajo, mayor será el voltaje aplicado al motor DC (mayor velocidad) y cuanto menor sea el ciclo de trabajo, menor será el voltaje medio aplicado al motor (menor velocidad).
+Cuanto mayor sea el ciclo de trabajo, mayor será el voltaje aplicado al pin de salida PWM y cuanto menor sea el ciclo de trabajo, menor será el voltaje medio aplicado al pin de salida PWM.
 
 La siguiente figura ilustra la técnica del PWM usando varios ciclos de trabajo y las medias de voltajes resultantes.
 
