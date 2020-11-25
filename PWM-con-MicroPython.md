@@ -122,7 +122,7 @@ En cada iteración del bucle **`for`**, configuramos el ciclo de trabajo del LED
 led.duty(duty_cycle)
 ```
 
-Por último, el ciclo de trabajo La variable se incrementa en 1.
+La variable **`duty_cycle`** se incrementa en 1 automáticamente como parte del bucle **`for`**.
 
 # Demostración
 Guarda el código en la placa ESP usando Thonny IDE. El LED conectado al **`GPIO 5`** debería aumentar el brillo con el tiempo.
