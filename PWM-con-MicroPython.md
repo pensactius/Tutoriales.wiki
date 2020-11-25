@@ -19,7 +19,7 @@ Para seguir este tutorial, debes tener instalado el firmware MicroPython en la p
 
 
 # Esquema
-Para este ejemplo, conecta un LED a la placa ESP. Conectaremos el LED al **`GPIO 5`** en ambas placas, pero puedes elegir otro pin PWM adecuado. Consulta los mejores pines para usar en la [Guía de referencia de pines ESP32](https://randomnerdtutorials.com/esp32-pinout-reference-gpios/) (_**TODO: Traducir**_).
+Para este ejemplo, conecta un LED a la placa ESP. Conectaremos el LED al **`GPIO 5`** en ambas placas, pero puedes elegir otro pin PWM adecuado. Consulta los mejores pines para usar en la [Guía de referencia de pines ESP32](https://randomnerdtutorials.com/esp32-pinout-reference-gpios/) o [Guía de referencia de pines ESP8266](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/) (_**TODO: Traducir**_).
 
 # Materiales necesarios
 Aquí hay una lista de los materiales que necesitarás para construir el circuito:
