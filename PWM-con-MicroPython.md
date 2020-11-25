@@ -114,7 +114,7 @@ La función **`range()`** tiene la siguiente sintaxis:
 
 * **Stop** : un número que especifica en qué posición queremos detenernos, excluyendo ese valor. El ciclo de trabajo máximo es 1023, como estamos incrementando 1 en cada bucle, el último valor debe ser 1023 + 1. Por tanto, usaremos 1024.
 
-* **Paso** : un número entero que especifica el incremento. De forma predeterminada, el incremento es 1.
+* **Step** : un número entero que especifica el incremento. De forma predeterminada, el incremento es 1.
 
 En cada iteración del bucle **`for`**, configuramos el ciclo de trabajo del LED según el valor de la variable **`duty_cycle`**:
 
@@ -122,7 +122,7 @@ En cada iteración del bucle **`for`**, configuramos el ciclo de trabajo del LED
 led.duty(duty_cycle)
 ```
 
-La variable **`duty_cycle`** se incrementa en 1 automáticamente como parte del bucle **`for`**.
+La variable **`duty_cycle`** se incrementa en 1 automáticamente como parte del bucle **`for`**, ya que el incremento de **`range`** es 1 (al no haber escpecificado el parámetro _step_).
 
 # Demostración
 Guarda el código en la placa ESP usando Thonny IDE. El LED conectado al **`GPIO 5`** debería aumentar el brillo con el tiempo.
