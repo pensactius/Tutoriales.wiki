@@ -19,9 +19,9 @@ Python es un lenguaje de programación muy potente pero a la vez muy sencillo de
 
 (_información extraída de [la documentación oficial de MicroPython](https://docs.micropython.org/en/latest/esp8266/tutorial/intro.html#intro)_)
 
-# Comenzando con MicroPython
+# Instalación de MicroPython en ESP8266
 
-En esta sección veremos como instalar MicroPython, comenzar un intérprete de comandos, usar WebREPL, conectar a la red y comunicar con Internet.
+En esta sección veremos como instalar MicroPython en una placa basada en el chip ESP8266.
 
 ## Requerimientos
 
@@ -74,6 +74,52 @@ python -m esptool --port /dev/ttyUSB0 --baud 460800 write_flash --flash_size=det
 ```
 
 Probablemente deberás cambiar el "puerto" dependiendo del puerto USB al que hayas conectado la placa y el  Sistema Operativo (en Windows será algo como COM3 o COM4, etc.). También puede que debas reducir la velocidad de transferencia "--baud" si obtienes errores al cargar el firmware (i.e. reducir a 115200). El nombre y ruta del archivo de firmware también debe coincidir con el que tengas.
+
+# Instalación de MicroPython en ESP32
+
+En esta sección veremos como instalar MicroPython en una placa basada en el chip ESP32.
+
+## Requerimientos
+
+Lo primero que necesitarás, obviamente, es una placa basada en el chip ESP32. MicroPython soporta el chip ESP32 en general, yo uso la placa [ESP32-WROOM-32D](https://es.aliexpress.com/item/4000334618727.html?spm=a2g0o.productlist.0.0.416f600aB33Cda&algo_pvid=bd949aa6-11e4-4dab-bd45-944e18549441&algo_expid=bd949aa6-11e4-4dab-bd45-944e18549441-4&btsid=0b0a556e16085433534913503ed4a3&ws_ab_test=searchweb0_0,searchweb201602_,searchweb201603_). 
+
+Recuerdo el pinout de esta placa:
+
+[![ESP-WROOM-32 pinout](https://components101.com/sites/default/files/component_pin/ESP32-Pinout.png)](https://components101.com/sites/default/files/component_pin/ESP32-Pinout.png)
+
+## Obtener el firmware
+
+Lo primero que se necesita es descargar el fichero .bin correspondiente al firmware más reciente de MicroPython. Puedes descargarlo desde la [página de descargas de MicroPython](http://micropython.org/download/esp32/).
+
+Usaremos la última versión estable a fecha de escribir estas líneas y basado en la __API__ ESP IDF v3.x con soporte SPIRAM:
+* [esp32spiram-idf3-20200902-v1.13.bin](http://micropython.org/resources/firmware/esp32spiram-idf3-20200902-v1.13.bin)
+
+## Cargar el firmware
+
+Una vez descargado el fichero del firmware hay que cargarlo al dispositivo ESP32. Para maximizar las opciones de éxito a la hora de subir el firmware es recomendable __primero borrar toda la flash__ del dispositivo __antes de subir el firmware de MicroPython__.
+
+Utilizaremos la herramienta _esptool.py_ para subir el firmware a la placa. Puedes encontrar esta herramienta en [https://github.com/espressif/esptool/](https://github.com/espressif/esptool), o instalarla usando pip (deberás tener Python instalado antes en tu ordenador):
+
+`pip install esptool`
+
+Las versiones 1.3 en adelante soportan tanto Python 2.7 como Python 3.4 (o posteriores).
+
+Con _esptool.py_ puedes borrar la flash con el siguiente comando:
+
+`esptool.py --chip esp32 --port /dev/ttyUSB0 erase_flash`
+
+Y cargar el firmware con inicio de ejecución en 0x1000 usando:
+
+`esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 460800 write_flash -z 0x1000 esp32spiram-idf3-20200902-v1.13.bin`
+
+Es posible que no reconozca directamente el comando `esptool.py`. Si es así, prueba a ejecutar los dos comandos anteriores de la siguiente manera:
+
+```sh
+python -m esptool --chip esp32 --port /dev/ttyUSB0 erase_flash
+python -m esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 write_flash -z 0x1000 esp32spiram-idf3-20200902-v1.13.bin
+```
+
+Probablemente deberás cambiar el "puerto" dependiendo del puerto USB al que hayas conectado la placa y el Sistema Operativo (en Windows será algo como **COM3** o **COM4**, etc.). También puede que debas reducir la velocidad de transferencia "--baud" si obtienes errores al cargar el firmware (i.e. reducir a 115200). El nombre y ruta del archivo de firmware también debe coincidir con el que tengas.
 
 # Instalación del Editor Thonny Python
 
