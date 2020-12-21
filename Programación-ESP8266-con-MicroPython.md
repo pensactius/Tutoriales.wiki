@@ -91,8 +91,8 @@ Recuerdo el pinout de esta placa:
 
 Lo primero que se necesita es descargar el fichero .bin correspondiente al firmware más reciente de MicroPython. Puedes descargarlo desde la [página de descargas de MicroPython](http://micropython.org/download/esp32/).
 
-Usaremos la última versión estable a fecha de escribir estas líneas y basado en la __API__ ESP IDF v3.x con soporte SPIRAM:
-* [esp32spiram-idf3-20200902-v1.13.bin](http://micropython.org/resources/firmware/esp32spiram-idf3-20200902-v1.13.bin)
+Usaremos la última versión estable a fecha de escribir estas líneas y basado en la __API__ ESP IDF v3.x **SIN** SPIRAM:
+* [esp32-idf3-20200902-v1.13.bin](http://micropython.org/resources/firmware/esp32-idf3-20200902-v1.13.bin)
 
 ## Cargar el firmware
 
