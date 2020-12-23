@@ -27,7 +27,7 @@ Respecto al protocolo, podemos guiarnos por el número de pines, en general las 
 
 # ESQUEMA MONTAJE
 
-![](https://github.com/pensactius/OledDisplay_SPI/blob/master/assets/OledDisplaySPI_conexion.png)
+![](https://github.com/pensactius/Tutoriales/blob/main/wiki/assets/Displays/oled_arduino_pinout.png)
 
 # Programa "Hello World"
 ```c++
