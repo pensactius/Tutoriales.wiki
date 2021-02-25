@@ -1,6 +1,6 @@
 ![](https://alselectro.files.wordpress.com/2016/05/i2clcd.png)
 
-> En este tutorial se verá cómo programar pantallas LCD de caracteres con el módulo de expansión I2C en MicroPython. Se supone que el lector ya está familiarizado con las pantallas que usan este módulo. Para más información consulta el tutorial:
+> En este tutorial vamos a ver cómo programar pantallas LCD de caracteres con el módulo de expansión I2C en MicroPython. Se supone que el lector ya está familiarizado con las pantallas que usan este módulo. Para más información consulta el tutorial:
 >
 > * [LCD 16x2 Caracteres LCD Expansión I2C](../Display-16x2-Character-LCD-Expansión-I2C)
 >
@@ -31,4 +31,25 @@ Micropython no posee un gestor de librerías como Arduino (al menos que yo conoz
 `https://raw.githubusercontent.com/dhylands/python_lcd/master/lcd/esp8266_i2c_lcd.py`
 `https://raw.githubusercontent.com/dhylands/python_lcd/master/lcd/lcd_api.py`
 
-Para *subir* los archivos anteriores a la placa ESP8266 usaremos 
+Para *subir* los archivos anteriores a la placa ESP8266 usaremos el editor Thonny IDE:
+
+>
+> TODO
+>
+
+# Programa de ejemplo 01
+
+```Python
+"""Implements a HD44780 character LCD connected via PCF8574 on I2C."""
+
+from i2c_lcd import I2cLcd
+import time
+
+# The PCF8574 has a jumper selectable address: 0x20 - 0x27
+DEFAULT_I2C_ADDR = 0x27
+
+lcd = I2cLcd(1, DEFAULT_I2C_ADDR, 2, 16)
+lcd.clear()
+lcd.putstr("Hola mudo!\nFunciona!")
+
+```
