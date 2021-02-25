@@ -53,3 +53,9 @@ lcd.clear()
 lcd.putstr("Hola mudo!\nFunciona!")
 
 ```
+
+Deberás cambiar la línea:
+```Python
+DEFAULT_I2C_ADDR = 0x27
+```
+Por la dirección obtenida en el programa anterior.
