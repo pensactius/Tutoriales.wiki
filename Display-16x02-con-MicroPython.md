@@ -7,7 +7,7 @@
 
 # Conexión con ESP8266
 > TODO!!
-> Confirmar la correcta conexión
+> Usar level shifters!!!
 >
 
 # Determinar la dirección I2C
@@ -24,10 +24,11 @@ id = i2c.scan()
 print ("Identificador I2C: {}".format(id))
 ```
 
-
 # Instalación de "librerías"
 
 Micropython no posee un gestor de librerías como Arduino (al menos que yo conozca) así que deberemos copiar a mano los archivos necesarios para controlar el LCD.
 
 `https://raw.githubusercontent.com/dhylands/python_lcd/master/lcd/esp8266_i2c_lcd.py`
 `https://raw.githubusercontent.com/dhylands/python_lcd/master/lcd/lcd_api.py`
+
+Para *subir* los archivos anteriores a la placa ESP8266 usaremos 
