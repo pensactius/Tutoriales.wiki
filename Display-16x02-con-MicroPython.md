@@ -40,15 +40,23 @@ Para *subir* los archivos anteriores a la placa ESP8266 usaremos el editor Thonn
 # Programa de ejemplo 01
 
 ```Python
-"""Implements a HD44780 character LCD connected via PCF8574 on I2C."""
+"""Implements a HD44780 character LCD connected via PCF8574 on I2C.
 
-from i2c_lcd import I2cLcd
+ Conexiones
+ ----------
+ D1: SCL
+ D2: SDA
+
+"""
+
+from esp8266_i2c_lcd import I2cLcd
 import time
 
 # The PCF8574 has a jumper selectable address: 0x20 - 0x27
 DEFAULT_I2C_ADDR = 0x27
 
-lcd = I2cLcd(1, DEFAULT_I2C_ADDR, 2, 16)
+i2c = I2C(scl=Pin(5), sda=Pin(4), freq=400000)
+lcd = I2cLcd(i2c, DEFAULT_I2C_ADDR, 2, 16)
 lcd.clear()
 lcd.putstr("Hola mudo!\nFunciona!")
 
