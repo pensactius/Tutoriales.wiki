@@ -48,19 +48,17 @@ Fíjate que la alimentación de la pantalla (VCC) se alimenta directamente a 5V.
 
 Por tanto, el TFT ILI9341 está conectado a la placa Arduino de como sigue (cada uno usando su divisor de tensión):
 
-```
-	CS: 	pin 8
-	RST: 	pin 9
-	D/C: 	pin 10
-	MOSI: 	pin 11
-	SCK: 	pin 13
-```
+-	**CS** 	pin 8
+-	**RST** 	pin 9
+-	**D/C** 	pin 10
+-	**MOSI** pin 11
+-	**SCK** 	pin 13
+
 
 El resto de pines se conectan como sigue:
 
-```
-	VCC: 		pin 5V
-	GND:	 	cualquier pin GND
-	LED (BL):	pin 5V (recomendable una resistencia de 220ohm)
-	MISO:		no conectado
-```
+
+-	**VCC** 		pin 5V
+-	**GND**	 	cualquier pin GND
+-	**LED (BL)**	pin 5V (recomendable una resistencia de 220ohm)
+-	**MISO**		no conectado
