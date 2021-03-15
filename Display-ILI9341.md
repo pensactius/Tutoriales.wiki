@@ -63,5 +63,5 @@ El resto de pines se conectan como sigue:
 -	**MISO**		no conectado
 
 >
-> Puedes conectar **RST** al pin de **RESET** de Arduino UNO -RST en Arduino Pro/Mini- **con su correspondiente divisor de tensión** si lo prefieres para ahorrar un pin.
+> Puedes ahorrarte un pin conectando **RST** al pin de **RESET** de Arduino UNO -RST en Arduino Pro/Mini- **con su correspondiente divisor de tensión**.
 >
