@@ -57,8 +57,11 @@ Por tanto, el TFT ILI9341 está conectado a la placa Arduino de como sigue (cada
 
 El resto de pines se conectan como sigue:
 
-
 -	**VCC** 		pin 5V
 -	**GND**	 	cualquier pin GND
 -	**LED (BL)**	pin 5V (recomendable una resistencia de 220ohm)
 -	**MISO**		no conectado
+
+>
+> Puedes conectar **RST** al pin de **RESET** de Arduino UNO -RST en Arduino Pro/Mini- **con su correspondiente divisor de tensión** si lo prefieres para ahorrar un pin.
+>
