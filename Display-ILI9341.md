@@ -1,0 +1,66 @@
+<img src="https://thingpulse.com/wp-content/uploads/2018/01/ThingPulse-ILI9341-2.4-TFT-touch-breakout-board.jpg" width="400"></img>
+
+# Introducción
+En este tutorial veremos como usar pantallas basadas en el chipset ILI9341 usando placas Arduino UNO (y similares) y placas ESP8266/ESP32. Los módulos TFT ILI9341 contienen un controlador de pantalla con el mismo nombre: ILI9341. Es un controlador de pantalla a color que usa protocolo de interfaz SPI y requiere 4 o 5 pines de control, son baratas y fáciles de usar. La resolución de estas pantallas es de 240 x 320 (76800 pixels en total). El controlador ILI9341 **trabaja a 3.3V** y no soportan 5V (no son tolerantes a 5V).
+
+>
+>Nunca conectes estas pantallas directamente a los pines de Arduino UNO ya que puedes dañar el controlador de pantalla ILI9341. 
+>
+
+# Pinout
+En la siguiente figura puede verse un resumen de los diferentes usos de los pines de conexión:
+![ILI9341 pinout](https://mytectutor.com/wp-content/uploads/2019/11/backside-components-768x396.png)
+
+Estas pantallas tienen 14 pines, de los cuales 9 pines se usan para la pantalla y 5 son para la interfaz táctil. En la parte de la pantalla los 9 pines son:
+
+- **VCC** (5V)
+- **GND** (Ground)
+- **CS** (Chip Select)
+- **RST** (Reset)
+- **DC** (o D/C: data/command)
+- **MOSI** (o SDI: Master-Out Slave-In, o Serial Data In)
+- **SCK** (Clock)
+- **LED** (o BL: Back light LED)
+- **MISO** (o SDO: Master-In Slave-Out, o Serial Data Out)
+
+# Conexión
+Como hemos explicado anteriormente, el controlador de pantalla ILI9341 funciona a 3.3V. El módulo de pantalla se alimenta con 5V (VCC) que podemos alimentar desde los 5V de nuestra placa. El módulo tiene un regulador de tensión de 3.3V para alimentar el controlador de pantalla con 3.3V a partir de estos 5V.
+
+Pero para el resto de pines deberemos "poner algo" entre medio que reduzca el voltaje de salida de los pines de 5V a 3.3V.
+
+Si trabajas con una placa ESP8266, ESP32 o cualquier placa que funcione a 3.3V puedes saltarte esta parte y pasar directamente a **>>> TODO <<<**
+
+## Conexión a placas con lógica de 5V
+En general, para reducir el voltaje de 5V que dan los pines de salida de una placa como Arduino UNO hasta los 3.3V que requiere el módulo ILI9341, disponemos de varias alternativas:
+
+- Usar resistencias a modo de divisor de tensión
+- Utilizar un módulo de conversión de lógica (en inglés Level Shifter o Logic Level Converter)
+
+En este tutorial veremos los dos métodos.
+
+## Divisor de tensión
+
+![](https://simple-circuit.com/wp-content/uploads/2019/03/arduino-ili9341-color-tft-240x320-pixel-interfacing-circuit-1.png)
+
+Como se puede observar los pines del módulo TFT se conectan a la placa Arduino UNO (o cualquier otra con logica de 5V) usando resistencias a modo de divisores de tensión. Cada divisor de tensión consta de un par de resistencias de 2.2K y 3.3K, lo que reduce el voltaje de 5V a 3V que ya es suficiente.
+
+Fíjate que la alimentación de la pantalla (VCC) se alimenta directamente a 5V.
+
+Por tanto, el TFT ILI9341 está conectado a la placa Arduino de como sigue (cada uno usando su divisor de tensión):
+
+```
+	CS: 	pin 8
+	RST: 	pin 9
+	D/C: 	pin 10
+	MOSI: 	pin 11
+	SCK: 	pin 13
+```
+
+El resto de pines se conectan como sigue:
+
+```
+	VCC: 		pin 5V
+	GND:	 	cualquier pin GND
+	LED (BL):	pin 5V (recomendable una resistencia de 220ohm)
+	MISO:		no conectado
+```
