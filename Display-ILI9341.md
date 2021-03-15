@@ -46,7 +46,7 @@ Como se puede observar los pines del módulo TFT se conectan a la placa Arduino 
 
 Fíjate que la alimentación de la pantalla (VCC) se alimenta directamente a 5V.
 
-Por tanto, el TFT ILI9341 está conectado a la placa Arduino de como sigue (cada uno usando su divisor de tensión):
+Por tanto, el TFT ILI9341 está conectado a la placa Arduino como sigue (cada uno usando su divisor de tensión):
 
 -	**CS** 	pin 8
 -	**RST** 	pin 9
