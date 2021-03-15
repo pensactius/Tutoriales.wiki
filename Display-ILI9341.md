@@ -65,3 +65,8 @@ El resto de pines se conectan como sigue:
 >
 > Puedes ahorrarte un pin conectando **RST** al pin de **RESET** de Arduino UNO -RST en Arduino Pro/Mini- **con su correspondiente divisor de tensión**.
 >
+
+## Conversión de nivel de lógica - Level Shifters
+El método utilizado anteriormente funciona pero no es el más óptimo, a parte de usar una gran cantidad de resistencias extras. Otra alternativa es usar conversores de lógica como [este módulo que puedes adquirir en Aliexpress](https://es.aliexpress.com/item/1972789887.html?spm=a2g0o.productlist.0.0.1f0e20eeXtPiig&algo_pvid=416abbba-0a93-410d-9c85-b3d186154a9e&algo_expid=416abbba-0a93-410d-9c85-b3d186154a9e-0&btsid=0bb0624716158200945571372efca2&ws_ab_test=searchweb0_0,searchweb201602_,searchweb201603_).
+
+![](https://playground2014.files.wordpress.com/2014/09/qvga_tft_display.png)
