@@ -69,4 +69,17 @@ El resto de pines se conectan como sigue:
 ## Conversión de nivel de lógica - Level Shifters
 El método utilizado anteriormente funciona pero no es el más óptimo, a parte de usar una gran cantidad de resistencias extras. Otra alternativa es usar conversores de lógica como [este módulo que puedes adquirir en Aliexpress](https://es.aliexpress.com/item/1972789887.html?spm=a2g0o.productlist.0.0.1f0e20eeXtPiig&algo_pvid=416abbba-0a93-410d-9c85-b3d186154a9e&algo_expid=416abbba-0a93-410d-9c85-b3d186154a9e-0&btsid=0bb0624716158200945571372efca2&ws_ab_test=searchweb0_0,searchweb201602_,searchweb201603_).
 
+Necesitarás usar dos conversores de lógica si vas a usar todas las funcionalidades de la pantalla (táctil y/o SD). Pero si sólo vas a usar la pantalla sin las funciones táctil con un único módulo ya tienes suficiente.
+
+En el siguiente diagrama puedes ver un ejemplo de como se podría conectar.
+
 ![](https://playground2014.files.wordpress.com/2014/09/qvga_tft_display.png)
+
+Puede parecer algo complejo al principio, pero es mas simple de lo que parece. Estos módulos están divididos en dos áreas: 
+- **nivel alto**: Conectaremos la alimentación y lógica de 5V 
+- **nivel bajo**: Conectaremos la alimentación y lógica de 3.3V
+
+Fíjate que cada área tiene su alimentación de 5V y 3.3V. Aquí puedes conectar directamente los 5V y 3.3V desde la placa Arduino. A priori puede parecer extraño que necesitemos alimentar también a 3.3V, pero piénsalo bien, sino ¿de dónde salen los 3.3V de los pines de la lógica baja?
+
+Destacar que estos módulos se pueden usar tanto para convertir de 5V a 3.3V como a la inversa, es decir, de 3.3V a 5V. Esto puede ser útil si tenemos placas de 3.3V como ESP8266/ESP32 o Raspberry Pi que han de interactuar con dispositivos que funcionan a 5V (como las pantallas de 16x2 caracteres).
+
