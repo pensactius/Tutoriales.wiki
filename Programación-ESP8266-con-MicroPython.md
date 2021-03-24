@@ -35,7 +35,7 @@ Como ya se vio en la [Introducción](), yo uso una [versión de NodeMCU algo dif
 
 Recuerdo el pinout de esta placa (cortesía de [Last Minute Engineers](https://lastminuteengineers.com/)):
 
-![NodeMCU pinout](https://lastminuteengineers.com/wp-content/uploads/arduino/ESP-12E-Development-Board-ESP8266-NodeMCU-Pinout.png)
+![NodeMCU pinout](![](https://i2.wp.com/randomnerdtutorials.com/wp-content/uploads/2019/05/ESP8266-NodeMCU-kit-12-E-pinout-gpio-pin.png?w=817&ssl=1)
 
 ## Obtener el firmware
 
