@@ -33,9 +33,9 @@ En este tutorial nombraremos los pines usando los nombres del chip (i.e. GPIO0) 
 
 Como ya se vio en la [Introducción](), yo uso una [versión de NodeMCU algo diferente](https://es.aliexpress.com/item/32961770187.html?spm=a2g0o.productlist.0.0.4ce04083dt2qtX&algo_pvid=be0668b3-9745-446a-8c7e-6ae607acd3b6&algo_expid=be0668b3-9745-446a-8c7e-6ae607acd3b6-16&btsid=0bb0623216036226112982363eb8b5&ws_ab_test=searchweb0_0,searchweb201602_,searchweb201603_), pero tiene exactamente las mismas funcionalidades que el resto de placas tipo NodeMCU.
 
-Recuerdo el pinout de esta placa:
+Recuerdo el pinout de esta placa (cortesía de [Last Minute Engineers](https://lastminuteengineers.com/)):
 
-![NodeMCU pinout](https://i.pinimg.com/originals/79/31/7b/79317b1e30906ca7ca730c9fc887b4e3.png)
+![NodeMCU pinout](https://lastminuteengineers.com/wp-content/uploads/arduino/ESP-12E-Development-Board-ESP8266-NodeMCU-Pinout.png)
 
 ## Obtener el firmware
 
