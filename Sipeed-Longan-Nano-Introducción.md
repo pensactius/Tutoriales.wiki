@@ -3,3 +3,6 @@
 # TODO
 
 [Información](https://www.sigmdel.ca/michel/ha/gd32v/longan_nano_01_en.html)
+
+# Pin Map
+![Longan Nano Pinout](http://longan.sipeed.com/assets/longan_nano_pinout_v1.1.0_w5676_h4000_large.png)
