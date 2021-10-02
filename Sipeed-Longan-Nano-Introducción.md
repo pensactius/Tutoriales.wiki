@@ -6,8 +6,7 @@ Longan Nano (GD32VF103)
 # Introducción
 
 Longan Nano de Sipeed, una pequeña placa basada en el SoC GigaDevice GD32VF103
-es solo eso; una CPU RISC-V con un paquete de periféricos decentes. Hay enlaces
-a más abajo si se desea obtener detalles sobre esta placa.
+es solo eso; una CPU RISC-V con un paquete de periféricos decentes.
 
 El GD32V implementa una CPU RV32IMAC, donde "RV32I" se refiere a una CPU de 32
 bits con el Conjunto de Instrucciones Base de Enteros (Base Integer Instruction
@@ -17,7 +16,7 @@ refiere a la extensión para instrucciones comprimidas (es decir, códigos de
 operación de 16 bits para instrucciones de uso común, útiles para este
 dispositivo de memoria tan limitada).
 
-La placa viene con una pantalla de 0,96 pulgadas, permite la manipulación de los
+La placa viene con una pantalla de 0.96 pulgadas, permite la manipulación de los
 dos botones pulsadores integrados y proporciona acceso a "pin headers" de 0.1
 pulgadas a lo largo de la placa, lo que permite insertarla en una "protoboard".
 Los "pin headers" se suministran con la placa pero deben soldarse. La pequeña
@@ -50,27 +49,27 @@ atrás con capacidades impresionantes.
 
 RISC-V se refiere a la *arquitectura* de la CPU que lleva el microcontrolador.
 RISC significa "Reduced Instruction Set Computer" utiliza instrucciones
-simplificadas que requieren menos ciclos para ejecutarse en oposición a CISC
-(Complex Instruction Set Computer) donde el conjunto más amplio de instrucciones
-complejas puede tardar muchos ciclos en completarse. Como era de esperar, la
-demarcación entre las arquitecturas CISC y RISC no es muy clara. MIPS, SPARC,
-PowerPC y ARM son familias conocidas de procesadores que implementan la
+simplificadas que requieren menos ciclos para ejecutarse. En el lado opuesto,
+CISC (Complex Instruction Set Computer) utiliza un conjunto más amplio de
+instrucciones complejas que suele tardar muchos ciclos en completarse. MIPS,
+SPARC, PowerPC y ARM son familias conocidas de procesadores que implementan la
 arquitectura RISC, mientras que el venerable Intel 8080 y sus actuales sucesores
 x64 están en el campo CISC.
 
-RISC-V, pronunciado *Risc Five*, es una arquitectura creada en la Universidad de
-California, Berkeley en 2010. Su característica principal es que es abierta, es
-decir, las especificaciones están disponibles al alcance de cualquiera, al
-contrario que ocurre con la arquitectura ARM, que es de pago. Eso significa que
-si se desea fabricar CPUs con arquitectura ARM hay que pagar "royalties",
-mientras que no es necesario para crear una CPU con especificaciones RISC-V.
+RISC-V, pronunciado *Risc Five*, es una arquitectura creada en la *University of
+California, Berkeley* en 2010. Su característica principal es que es una
+arquitectura de código abierto, es decir, las especificaciones están disponibles
+al alcance de cualquiera, al contrario que ocurre con la arquitectura ARM, que
+es de pago. Eso significa que si se desea fabricar CPUs con arquitectura ARM hay
+que pagar "royalties", mientras que no es necesario para crear una CPU con
+especificaciones RISC-V.
 
 # PlatformIO y en Linux exclusivamente
 
 > Antes de continuar debería destacar que no he sido capaz de programar la placa
-> bajo Windows. Me ha sido imposible instalar los drivers *DFU* requeridos para
-> programar la placa desde el puerto USB. Recomiendo encarecidamente usar Linux
-> ya que, al menos en mi caso, se evitan muchas frustraciones.
+> bajo Windows, pues me ha sido imposible instalar los drivers *DFU* para
+> Windows. Recomiendo encarecidamente usar Linux ya que, al menos en mi caso, se
+> evitan muchas frustraciones.
 
 [PlatformIO
 IDE](https://docs.platformio.org/en/latest/integration/ide/vscode.html#installation)
@@ -103,18 +102,31 @@ Vamos a crear un proyecto nuevo desde desde PlatformIO:
 1. Cambia el "framework" de *GigaDevice GD32V SDK* a **Arduino**
 1. Pulsa el botón **Finish**
 1. PlatformIO crea por nosotros un proyecto nuevo basado en Arduino
-1. En el panel **EXPLORER** pulsa en el directorio `**src**` y después el
-   archivo `**main.cpp**`
+1. En el panel **EXPLORER** pulsa en el directorio **`src`** y después el
+   archivo **`main.cpp`**
 
-La plantilla de código fuente básica típica se mostrará en la pestaña main.cpp.
-Puedes observar que tiene la estructura típica de un programa Arduino, con sus
-funciones `setup()` y `loop()` (vacías por ahora)
+En la pestaña **`main.cpp`** se muestra el código generado, muy básico, por la
+plantilla. Puedes observar que tiene la estructura típica de un programa
+Arduino, con sus funciones `setup()` y `loop()` (vacías por ahora).
 
-No elimines la directiva `#include <Arduino.h>` en la parte superior del Cuando
-se usa el IDE de Arduino está implícito y por eso no es necesario.
+No elimines la directiva `#include <Arduino.h>` de la parte superior; en
+PlatformIO es necesaria cuando se quiere programar usando el *framework* de
+Arduino. Cuando se usa el editor de Arduino no es necesaria esta línea porque
+está implícita.
+
+> Diferencia entre *framework Arduino* y *editor Arduino*
+>
+> Cuando nos referimos al *framework Arduino* nos estamos refiriendo al conjunto
+> de instrucciones y librerías disponibles que usamos para programar (p.ej el
+> uso del comando `digitalWrite()`, etc.).
+>
+> Cuando nos referimos al *editor Arduino* nos estamos refiriendo al programa
+> que estamos usando para editar el código y subirlo a la placa.
+>
+>
 
 Vamos a programar el típico programa *blink* de Arduino. Cambia el código en
-`**main.cpp**` como se muestra a continuación:
+**`main.cpp`** como se muestra a continuación:
 
 ```C++
 #include <Arduino.h>
@@ -315,3 +327,10 @@ The terminal process terminated with exit code: 1
 A pesar del `Error 74` mostrado al final, el programa se ha subido a la placa y
 comienza a ejecutarse. Si todo a ido bien deberías ver un LED rojo, situado
 debajo de la pantalla OLED, que parpadea.
+
+> References
+>
+> [https://www.susa.net/wordpress/2019/10/longan-nano-gd32vf103/](https://www.susa.net/wordpress/2019/10/longan-nano-gd32vf103/)
+>
+> [https://sigmdel.ca/michel/ha/gd32v/longan_nano_01_en.html](https://sigmdel.ca/michel/ha/gd32v/longan_nano_01_en.html)
+>
