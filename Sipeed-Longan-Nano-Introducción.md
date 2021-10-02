@@ -235,7 +235,10 @@ Found DFU: [28e9:0189] ver=0100, devnum=7, cfg=1, intf=0, path="4-1", alt=0, nam
 
 ```
 
-## udev-rules
+Esto indica que ha encontrado la placa Sipeed Longan Nano.
+
+
+## Reglas _udev_
 
 Es probable que no tengas acceso para programar la Longan Nano mediante USB. En
 Linux el acceso a dispositivos USB está restringido y es necesario crear lo que
