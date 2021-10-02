@@ -185,7 +185,7 @@ nuevos programas usando este protocolo.
 > Es por este motivo que recomiendo usar Linux, ya que no hay que instalar
 > ningún driver
 
-## dfu-util
+## Herramineta dfu-util
 
 [dfu-util](http://dfu-util.sourceforge.net/) es una herramienta utilizada para
 subir programas usando protocolo DFU. PlatformIO instala automáticamente esta
