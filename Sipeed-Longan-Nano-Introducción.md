@@ -271,7 +271,8 @@ apliquen las nuevas reglas.
 
 ## Subir el programa
 
-Para poder subir el programa mediante USB usando el protocolo DFU hay que añadir la opción `upload_protocol=dfu` archivo de configuración `platformio.ini`:
+Para poder subir el programa mediante USB usando el protocolo DFU hay que añadir la opción `upload_protocol=dfu` al 
+archivo de configuración `platformio.ini`:
 
 ```ini
 ; PlatformIO Project Configuration File
@@ -329,7 +330,7 @@ The terminal process terminated with exit code: 1
 ```
 
 A pesar del `Error 74` mostrado al final, el programa se ha subido a la placa y
-comienza a ejecutarse. Si todo a ido bien deberías ver un LED rojo, situado
+comienza a ejecutarse. Si todo ha ido bien deberías ver un LED rojo, situado
 debajo de la pantalla OLED, que parpadea.
 
 > References
