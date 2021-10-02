@@ -44,7 +44,7 @@ atrás con capacidades impresionantes.
 
 ## Pinout
 
-![Longan Nano Pinout](http://longan.sipeed.com/assets/longan_nano_pinout_v1.1.0_w5676_h4000_large.png)
+[![Longan Nano Pinout](http://longan.sipeed.com/assets/longan_nano_pinout_v1.1.0_w5676_h4000_large.png)](http://longan.sipeed.com/assets/longan_nano_pinout_v1.1.0_w5676_h4000_large.png)
 
 ## RISC-V?
 
