@@ -114,6 +114,8 @@ PlatformIO es necesaria cuando se quiere programar usando el *framework* de
 Arduino. Cuando se usa el editor de Arduino no es necesaria esta línea porque
 está implícita.
 
+>
+>
 > Diferencia entre *framework Arduino* y *editor Arduino*
 >
 > Cuando nos referimos al *framework Arduino* nos estamos refiriendo al conjunto
@@ -121,7 +123,7 @@ está implícita.
 > uso del comando `digitalWrite()`, etc.).
 >
 > Cuando nos referimos al *editor Arduino* nos estamos refiriendo al programa
-> que estamos usando para editar el código y subirlo a la placa.
+> Arduino que sirve para editar código.
 >
 >
 
