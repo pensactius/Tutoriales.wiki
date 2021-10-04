@@ -110,13 +110,13 @@ Con _esptool.py_ puedes borrar la flash con el siguiente comando:
 
 Y cargar el firmware con inicio de ejecución en 0x1000 usando:
 
-`esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 460800 write_flash -z 0x1000 esp32spiram-idf3-20200902-v1.13.bin`
+`esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 460800 write_flash -z 0x1000 esp32-idf3-20200902-v1.13.bin`
 
 Es posible que no reconozca directamente el comando `esptool.py`. Si es así, prueba a ejecutar los dos comandos anteriores de la siguiente manera:
 
 ```sh
 python -m esptool --chip esp32 --port /dev/ttyUSB0 erase_flash
-python -m esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 write_flash -z 0x1000 esp32spiram-idf3-20200902-v1.13.bin
+python -m esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 write_flash -z 0x1000 esp32-idf3-20200902-v1.13.bin
 ```
 
 Probablemente deberás cambiar el "puerto" dependiendo del puerto USB al que hayas conectado la placa y el Sistema Operativo (en Windows será algo como **COM3** o **COM4**, etc.). También puede que debas reducir la velocidad de transferencia "--baud" si obtienes errores al cargar el firmware (i.e. reducir a 115200). El nombre y ruta del archivo de firmware también debe coincidir con el que tengas.
