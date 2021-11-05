@@ -191,13 +191,13 @@ A continuación se muestra un pequeño resumen de los comandos de la API que má
 
 ```C++
 // Llena toda la pantalla de un color (útil para borrar pantalla)
-void fillScreen(uint16_t color ) 
+void fillScreen(uint16_t color);
 
 // Dibuja una línea
-void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t color)
+void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t color);
 
 // Dibujado rápido de línea vertical
-void drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
+void drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color);
 
 // Dibujado rápido de línea horizontal
 void drawFastHLine(int16_t x, int16_t y, int16_t w, uint16_t color);
