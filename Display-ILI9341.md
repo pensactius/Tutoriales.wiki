@@ -114,6 +114,9 @@ El siguiente ejemplo para placa Arduino UNO y similares muestra el típico mensa
 ### Ejemplo Básico - Arduino UNO
 
 ```C++
+#include "SPI.h"
+#include <Adafruit_GFX.h>       // include Adafruit graphics library
+#include <Adafruit_ILI9341.h>   // include Adafruit ILI9341 TFT library
 constexpr int TFT_CS = 8;
 constexpr int TFT_RST = 9;
 constexpr int TFT_DC = 10;
@@ -150,6 +153,7 @@ Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC);
 
 ### Ejemplo Básico - ESP8266
 ```C++
+#include "SPI.h"
 #include <Adafruit_GFX.h>       // include Adafruit graphics library
 #include <Adafruit_ILI9341.h>   // include Adafruit ILI9341 TFT library
 constexpr int TFT_CS = D2;
