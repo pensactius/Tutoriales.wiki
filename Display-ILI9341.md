@@ -28,9 +28,9 @@ Como hemos explicado anteriormente, el controlador de pantalla ILI9341 funciona 
 
 Pero para el resto de pines deberemos "poner algo" entre medio que reduzca el voltaje de salida de los pines de 5V a 3.3V.
 
-Si trabajas con una placa ESP8266, ESP32 o cualquier placa que funcione a 3.3V puedes saltarte esta parte y pasar directamente a **>>> TODO <<<**
+Si trabajas con una placa ESP8266, ESP32 o cualquier placa que funcione a 3.3V puedes saltarte esta parte y pasar directamente a [Conexión a placas de 3.3V (ESP8266 / ESP32)](#Conexión-a-placas-de-3.3V-(ESP8266-/-ESP32))
 
-## Conexión a placas con lógica de 5V
+## Conexión a placas con lógica de 5V (Arduino UNO y similares)
 En general, para reducir el voltaje de 5V que dan los pines de salida de una placa como Arduino UNO hasta los 3.3V que requiere el módulo ILI9341, disponemos de varias alternativas:
 
 - Usar resistencias a modo de divisor de tensión
@@ -83,3 +83,21 @@ Fíjate que cada área tiene su alimentación de 5V y 3.3V. Aquí puedes conecta
 
 Destacar que estos módulos se pueden usar tanto para convertir de 5V a 3.3V como a la inversa, es decir, de 3.3V a 5V. Esto puede ser útil si tenemos placas de 3.3V como ESP8266/ESP32 o Raspberry Pi que han de interactuar con dispositivos que funcionan a 5V (como las pantallas de 16x2 caracteres).
 
+## Conexión a placas de 3.3V (ESP8266 / ESP32)
+Conectaremos la pantalla ILI9341 a la placa ESP8266 de la siguiente forma:
+
+  ILI9341 SPI TFT  | ESP8266      |
+|------------------|--------------|
+| VCC              | 3.3V         |
+| GND              | GND          |
+| RESET            | RST          |
+| DC               | D4           |
+| SDI/MOSI         | D7           |
+| SCK              | D5           |
+| LED              | 3.3V         |
+| SDO/MISO         | NO CONECTADO |
+
+
+Note that we will be using the hardware SPI module of the ESP8266 to drive the TFT LCD. The SPI communication pins are multiplexed with I/O pins D5 (SCK), D6 (MISO), and D7 (MOSI). The chip select (CS) and Data/Command (DC) signal lines are configurable through software.
+
+![Conexion ILI9341 a ESP8266 ](https://simple-circuit.com/wp-content/uploads/2019/08/esp8266-nodemcu-ili9341-tft-display.png)
