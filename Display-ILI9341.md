@@ -90,14 +90,13 @@ Conectaremos la pantalla ILI9341 a la placa ESP8266 de la siguiente forma:
 |------------------|--------------|
 | VCC              | 3.3V         |
 | GND              | GND          |
+| CS               | D2   (GPIO4) |
 | RESET            | RST          |
-| DC               | D4           |
-| SDI/MOSI         | D7           |
-| SCK              | D5           |
+| DC               | D4   (GPIO2) |
+| SDI/MOSI         | D7   (GPIO13)|
+| SCK              | D5   (GPIO14)|
 | LED              | 3.3V         |
 | SDO/MISO         | NO CONECTADO |
 
+Obsérvese que estamos usando SPI por hardware (que es más rápido) para controlar la pantalla. La comunicación SPI hardware en el ESP8266 se realiza mediante los pines E/S D5 (SCK), D6 (MISO) y D7 (MOSI). Los pines de *chip select* (CS) y *Data/Command* (DC) son configurables por software y no es determinante qué pines se usan.
 
-Note that we will be using the hardware SPI module of the ESP8266 to drive the TFT LCD. The SPI communication pins are multiplexed with I/O pins D5 (SCK), D6 (MISO), and D7 (MOSI). The chip select (CS) and Data/Command (DC) signal lines are configurable through software.
-
-![Conexion ILI9341 a ESP8266 ](https://simple-circuit.com/wp-content/uploads/2019/08/esp8266-nodemcu-ili9341-tft-display.png)
