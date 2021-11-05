@@ -100,3 +100,48 @@ Conectaremos la pantalla ILI9341 a la placa ESP8266 de la siguiente forma:
 
 Obsérvese que estamos usando SPI por hardware (que es más rápido) para controlar la pantalla. La comunicación SPI hardware en el ESP8266 se realiza mediante los pines E/S D5 (SCK), D6 (MISO) y D7 (MOSI). Los pines de *chip select* (CS) y *Data/Command* (DC) son configurables por software y no es determinante qué pines se usan.
 
+## Programación con Arduino
+
+A la hora de programar las pantallas ILI9341 hay varias librerías a escoger. La más utilizada suele ser la librería [Adafruit ILI9341](https://github.com/adafruit/Adafruit_ILI9341). Ésta a su vez requiere la librería [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library) por tanto habría que instala también. Para placas de 32 bits como las ESP8266 y ESP32 hay otra librería más versátil llamada [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI). Por ahora utilizaremos las librerías de Adafruit que, aunque menos optimizadas, son más sencillas de utilizar.
+
+### Instalación de Adafruit GFX Library
+
+Tanto la librería **Adafruit ILI9341** como la **Adafruit GFX Library** pueden instalarse directamente desde el **Gestor de Librerías** del editor de Arduino.
+
+### Código de Ejemplo
+
+Una vez instaladas las dos librerías el primer paso es incluir las respectivas cabeceras para poder hacer uso de sus funciones:
+
+```C++
+#include <Adafruit_GFX.h>
+#include <Adafruit_ILI9341.h>
+```
+Como se ha mencionado anteriormente, hemos conectado la pantalla a la placa Arduino o ESP usando SPI por hardware. Eso significa que únicamente es necesario especificar por software los pines a usar para CS (chip select), RST (reset) y DC (data/command). 
+
+Si estamos usando una placa Arduino con las conexiones especificadas más arriba usaremos este código:
+
+-	**CS** 	pin 8
+-	**RST** 	pin 9
+-	**D/C** 	pin 10
+```C++
+constexpr int TFT_CS = 8;
+constexpr int TFT_RST = 9;
+constexpr int TFT_DC = 10;
+// initialize ILI9341 TFT library with hardware SPI module
+// SCK (CLK) ---> Arduino 13
+// MOSI(DIN) ---> Arduino 11
+Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC, TFT_RST);
+```
+En el caso de conectar el pin RST de la pantalla al pin RST de la placa sustituye esta línea:
+```C++
+Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC, TFT_RST);
+```
+por
+```C++
+Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC);
+```
+
+### Bibliografía
+
+- [Simple Projects - Interfacing ESP8266 NodeMCU with ILI9341 TFT display](https://simple-circuit.com/esp8266-nodemcu-ili9341-tft-display/)
+- [Embedded Lab - TUTORIAL 7: ESP8266 AND ILI9341 TFT LCD](https://embedded-lab.com/blog/tutorial-7-esp8266-ili9341-tft-lcd/)
