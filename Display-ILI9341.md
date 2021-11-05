@@ -177,12 +177,6 @@ void loop() {
   tft.println("¡Hola Mundo!");
 }  
 ```
-
-### Bibliografía
-
-- [Simple Projects - Interfacing ESP8266 NodeMCU with ILI9341 TFT display](https://simple-circuit.com/esp8266-nodemcu-ili9341-tft-display/)
-- [Embedded Lab - TUTORIAL 7: ESP8266 AND ILI9341 TFT LCD](https://embedded-lab.com/blog/tutorial-7-esp8266-ili9341-tft-lcd/)
-
 ## Resumen de la API Adafruit GFX
 
 El ejemplo anterior es muy básico pero la librería *Adafruit GFX* permite muchas opciones como dibujar figuras geométricas, imágenes etc. Los ejemplos incorporados en la librería son una buena forma de aprender a usarla. El ejemplo *graphicstest* hace uso extensivo de los comandos más usados.
@@ -236,4 +230,28 @@ void fillRoundRect(uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t ra
 ///////////////////////////////////////////////////////////////////
 void drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color);
 void fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color);
+
+///////////////////////////////////////////////////////////////////
+// Textos y caracteres
+//
+// Para escrbir un único caracter se puede usar drawChar
+//
+// Para escribir textos más amplios se usa la función de Arduino
+// print/println, precedida de la variable objeto que controla
+// la pantalla. El tamaño, color y posición se pueden configurar
+// previamente usando las funciones mostradas.
+///////////////////////////////////////////////////////////////////
+void drawChar(uint16_t x, uint16_t y, char c, uint16_t color, uint16_t bg, uint8_t size);
+void setCursor(int16_t x0, int16_t y0);
+void setTextColor(uint16_t color);
+void setTextColor(uint16_t color, uint16_t backgroundcolor);
+void setTextSize(uint8_t size);
+void setTextWrap(boolean w);
 ```
+
+
+### Bibliografía
+
+- [Simple Projects - Interfacing ESP8266 NodeMCU with ILI9341 TFT display](https://simple-circuit.com/esp8266-nodemcu-ili9341-tft-display/)
+- [Embedded Lab - TUTORIAL 7: ESP8266 AND ILI9341 TFT LCD](https://embedded-lab.com/blog/tutorial-7-esp8266-ili9341-tft-lcd/)
+- [Adafruit - Adafruit GFX Graphics Library](https://learn.adafruit.com/adafruit-gfx-graphics-library)
