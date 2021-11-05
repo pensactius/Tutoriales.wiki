@@ -251,6 +251,12 @@ void setTextColor(uint16_t color);
 void setTextColor(uint16_t color, uint16_t backgroundcolor);
 void setTextSize(uint8_t size);
 void setTextWrap(boolean w);
+
+///////////////////////////////////////////////////////////////////
+// Rotar pantalla
+//    rotation: 0, 1, 2, 3
+///////////////////////////////////////////////////////////////////
+void setRotation(uint8_t rotation);
 ```
 
 
