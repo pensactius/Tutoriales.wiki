@@ -190,24 +190,51 @@ El ejemplo anterior es muy básico pero la librería *Adafruit GFX* permite much
 A continuación se muestra un pequeño resumen de los comandos de la API que más se suelen usar:
 
 ```C++
-// Llena toda la pantalla de un color (útil para borrar pantalla)
-void fillScreen(uint16_t color);
+## Resumen de la API Adafruit GFX
 
-// Dibuja una línea
-void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t color);
+El ejemplo anterior es muy básico pero la librería *Adafruit GFX* permite muchas opciones como dibujar figuras geométricas, imágenes etc. Los ejemplos incorporados en la librería son una buena forma de aprender a usarla. El ejemplo *graphicstest* hace uso extensivo de los comandos más usados.
 
-// Dibujado rápido de línea vertical
-void drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color);
+A continuación se muestra un pequeño resumen de los comandos de la API que más se suelen usar:
 
-// Dibujado rápido de línea horizontal
+```C++
+///////////////////////////////////////////////////////////////////
+// Dibuja píxel individual
+///////////////////////////////////////////////////////////////////
+void drawPixel(int16_t x, int16_t y, uint16_t color);
+
+///////////////////////////////////////////////////////////////////
+// Borra pantalla
+///////////////////////////////////////////////////////////////////
+void fillScreen(uint16_t color ) 
+
+///////////////////////////////////////////////////////////////////
+// Líneas
+///////////////////////////////////////////////////////////////////
+void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t color)
+void drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 void drawFastHLine(int16_t x, int16_t y, int16_t w, uint16_t color);
 
-// Dibuja un rectángulo (sin rellenar)
+///////////////////////////////////////////////////////////////////
+// Rectángulos
+///////////////////////////////////////////////////////////////////
 void drawRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t color);
+void fillRect(int16_t x0, int16_t y0, int16_t w, int16_t h, uint16_t color);
 
-// Dibuja un rectángulo con esquinas redondeadas (sin rellenar)
+///////////////////////////////////////////////////////////////////
+// Círculos
+///////////////////////////////////////////////////////////////////
+void drawCircle(int16_t x, int16_t y, int16_t r, uint16_t color);
+void fillCircle(int16_t x, int16_t y, int16_t r, uint16_t color);
+
+///////////////////////////////////////////////////////////////////
+// Rectángulos Redondeados
+///////////////////////////////////////////////////////////////////
 void drawRoundRect(int16_t x, int16_t y, int16_t w, int16_t h, int16_t radius, uint16_t color);
+void fillRoundRect(uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t radius, uint16_t color);
 
-// Dibuja un rectángulo (con relleno)
-
+///////////////////////////////////////////////////////////////////
+// Triángulos
+///////////////////////////////////////////////////////////////////
+void drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color);
+void fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color);
 ```
