@@ -111,7 +111,7 @@ Tanto la librería **Adafruit ILI9341** como la **Adafruit GFX Library** pueden 
 ## Ejemplo Básico
 El siguiente ejemplo para placa Arduino UNO y similares muestra el típico mensaje *Hola Mundo* por pantalla. Puedes encontrar la versión para ESP8266 [más abajo](#Ejemplo-Básico---ESP8266)
 
-###Ejemplo Básico - Arduino UNO
+### Ejemplo Básico - Arduino UNO
 
 ```C++
 constexpr int TFT_CS = 8;
@@ -148,7 +148,7 @@ por
 Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC);
 ```
 
-###Ejemplo Básico - ESP8266
+### Ejemplo Básico - ESP8266
 ```C++
 #include <Adafruit_GFX.h>       // include Adafruit graphics library
 #include <Adafruit_ILI9341.h>   // include Adafruit ILI9341 TFT library
