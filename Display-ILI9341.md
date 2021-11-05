@@ -182,3 +182,32 @@ void loop() {
 
 - [Simple Projects - Interfacing ESP8266 NodeMCU with ILI9341 TFT display](https://simple-circuit.com/esp8266-nodemcu-ili9341-tft-display/)
 - [Embedded Lab - TUTORIAL 7: ESP8266 AND ILI9341 TFT LCD](https://embedded-lab.com/blog/tutorial-7-esp8266-ili9341-tft-lcd/)
+
+## Resumen de la API Adafruit GFX
+
+El ejemplo anterior es muy básico pero la librería *Adafruit GFX* permite muchas opciones como dibujar figuras geométricas, imágenes etc. Los ejemplos incorporados en la librería son una buena forma de aprender a usarla. El ejemplo *graphicstest* hace uso extensivo de los comandos más usados.
+
+A continuación se muestra un pequeño resumen de los comandos de la API que más se suelen usar:
+
+```C++
+// Llena toda la pantalla de un color (útil para borrar pantalla)
+void fillScreen(uint16_t color ) 
+
+// Dibuja una línea
+void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t color)
+
+// Dibujado rápido de línea vertical
+void drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
+
+// Dibujado rápido de línea horizontal
+void drawFastHLine(int16_t x, int16_t y, int16_t w, uint16_t color);
+
+// Dibuja un rectángulo (sin rellenar)
+void drawRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t color);
+
+// Dibuja un rectángulo con esquinas redondeadas (sin rellenar)
+void drawRoundRect(int16_t x, int16_t y, int16_t w, int16_t h, int16_t radius, uint16_t color);
+
+// Dibuja un rectángulo (con relleno)
+
+```
