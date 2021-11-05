@@ -108,17 +108,10 @@ A la hora de programar las pantallas ILI9341 hay varias librerías a escoger. La
 
 Tanto la librería **Adafruit ILI9341** como la **Adafruit GFX Library** pueden instalarse directamente desde el **Gestor de Librerías** del editor de Arduino.
 
-### Código de Inicialización
+## Ejemplo Básico
+El siguiente ejemplo para placa Arduino UNO y similares muestra el típico mensaje *Hola Mundo* por pantalla. Puedes encontrar la versión para ESP8266 [pulsando aquí](#-Ejemplo-Básico---ESP8266)
 
-Una vez instaladas las dos librerías el primer paso es incluir las respectivas cabeceras para poder hacer uso de sus funciones:
-
-```C++
-#include <Adafruit_GFX.h>
-#include <Adafruit_ILI9341.h>
-```
-Como se ha mencionado anteriormente, hemos conectado la pantalla a la placa Arduino o ESP usando SPI por hardware. Eso significa que únicamente es necesario especificar por software los pines a usar para CS (chip select), RST (reset) y DC (data/command). 
-
-Si estamos usando una placa **Arduino** con las conexiones especificadas más arriba usaremos este código:
+### Ejemplo Básico - Arduino UNO
 
 ```C++
 constexpr int TFT_CS = 8;
@@ -128,6 +121,23 @@ constexpr int TFT_DC = 10;
 // SCK (CLK) ---> Arduino 13
 // MOSI(DIN) ---> Arduino 11
 Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC, TFT_RST);
+void setup() {
+  // Inicializa el dispositivo ILI9341
+  tft.begin();  
+  // Llena toda la pantalla de color negro (borra pantalla)
+  tft.fillScreen(ILI9341_BLACK);
+}
+
+void loop() {
+  // Coordenadas en pixels dónde aparecerá el siguiente texto
+  tft.setCursor(24, 50);
+
+  // Establece el color del texto
+  tft.setTextColor(ILI9341_YELLOW);
+
+  // Muestra el mensaje
+  tft.println("¡Hola Mundo!");
+}  
 ```
 En el caso de conectar el pin RST de la pantalla al pin RST de la placa sustituye esta línea:
 ```C++
@@ -138,20 +148,7 @@ por
 Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC);
 ```
 
-En el caso de la placa ESP8266, conectada como se indica más arriba, la inicialización sería como sigue:
-
-```C++
-constexpr int TFT_CS = D2;
-constexpr int TFT_DC = D4;
-// initialize ILI9341 TFT library with hardware SPI module
-// SCK (CLK) ---> NodeMCU pin D5 (GPIO14)
-// MOSI(DIN) ---> NodeMCU pin D7 (GPIO13)
-Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC, TFT_RST);
-```
-
-### Ejemplo Básico - Código completo
-El siguiente ejemplo muestra el típico mensaje *Hola Mundo* por pantalla.
-
+### Ejemplo Básico - ESP8266
 ```C++
 #include <Adafruit_GFX.h>       // include Adafruit graphics library
 #include <Adafruit_ILI9341.h>   // include Adafruit ILI9341 TFT library
@@ -160,7 +157,7 @@ constexpr int TFT_DC = D4;
 // initialize ILI9341 TFT library with hardware SPI module
 // SCK (CLK) ---> NodeMCU pin D5 (GPIO14)
 // MOSI(DIN) ---> NodeMCU pin D7 (GPIO13)
-Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC, TFT_RST);
+Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC);
 
 void setup() {
   // Inicializa el dispositivo ILI9341
@@ -180,7 +177,6 @@ void loop() {
   tft.println("¡Hola Mundo!");
 }  
 ```
-
 
 ### Bibliografía
 
