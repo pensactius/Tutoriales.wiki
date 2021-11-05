@@ -109,9 +109,9 @@ A la hora de programar las pantallas ILI9341 hay varias librerías a escoger. La
 Tanto la librería **Adafruit ILI9341** como la **Adafruit GFX Library** pueden instalarse directamente desde el **Gestor de Librerías** del editor de Arduino.
 
 ## Ejemplo Básico
-El siguiente ejemplo para placa Arduino UNO y similares muestra el típico mensaje *Hola Mundo* por pantalla. Puedes encontrar la versión para ESP8266 [pulsando aquí](#-Ejemplo-Básico---ESP8266)
+El siguiente ejemplo para placa Arduino UNO y similares muestra el típico mensaje *Hola Mundo* por pantalla. Puedes encontrar la versión para ESP8266 [más abajo](#Ejemplo-Básico---ESP8266)
 
-### Ejemplo Básico - Arduino UNO
+###Ejemplo Básico - Arduino UNO
 
 ```C++
 constexpr int TFT_CS = 8;
@@ -148,7 +148,7 @@ por
 Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC);
 ```
 
-### Ejemplo Básico - ESP8266
+###Ejemplo Básico - ESP8266
 ```C++
 #include <Adafruit_GFX.h>       // include Adafruit graphics library
 #include <Adafruit_ILI9341.h>   // include Adafruit ILI9341 TFT library
