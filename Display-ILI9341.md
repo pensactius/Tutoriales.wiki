@@ -140,7 +140,7 @@ void loop() {
   tft.setTextColor(ILI9341_YELLOW);
 
   // Muestra el mensaje
-  tft.println("¡Hola Mundo!");
+  tft.println("Hola Mundo!");
 }  
 ```
 En el caso de conectar el pin RST de la pantalla al pin RST de la placa sustituye esta línea:
@@ -179,7 +179,7 @@ void loop() {
   tft.setTextColor(ILI9341_YELLOW);
 
   // Muestra el mensaje
-  tft.println("¡Hola Mundo!");
+  tft.println("Hola Mundo!");
 }  
 ```
 ## Resumen de la API Adafruit GFX
