@@ -28,7 +28,7 @@ Como hemos explicado anteriormente, el controlador de pantalla ILI9341 funciona 
 
 Pero para el resto de pines deberemos "poner algo" entre medio que reduzca el voltaje de salida de los pines de 5V a 3.3V.
 
-Si trabajas con una placa ESP8266, ESP32 o cualquier placa que funcione a 3.3V puedes saltarte esta parte y pasar directamente a [Conexión a placas de 3.3V (ESP8266 / ESP32)](#Conexión-a-placas-de-3.3V-(ESP8266-/-ESP32))
+Si trabajas con una placa ESP8266, ESP32 o cualquier placa que funcione a 3.3V puedes saltarte esta parte y pasar directamente a [Conexión con otras placas](#Conexión-con-otras-placas)
 
 ## Conexión a placas con lógica de 5V (Arduino UNO y similares)
 En general, para reducir el voltaje de 5V que dan los pines de salida de una placa como Arduino UNO hasta los 3.3V que requiere el módulo ILI9341, disponemos de varias alternativas:
@@ -83,7 +83,8 @@ Fíjate que cada área tiene su alimentación de 5V y 3.3V. Aquí puedes conecta
 
 Destacar que estos módulos se pueden usar tanto para convertir de 5V a 3.3V como a la inversa, es decir, de 3.3V a 5V. Esto puede ser útil si tenemos placas de 3.3V como ESP8266/ESP32 o Raspberry Pi que han de interactuar con dispositivos que funcionan a 5V (como las pantallas de 16x2 caracteres).
 
-## Conexión a placas de 3.3V (ESP8266 / ESP32)
+## Conexión con otras placas
+### ESP8266
 Conectaremos la pantalla ILI9341 a la placa ESP8266 de la siguiente forma:
 
   ILI9341 SPI TFT  | ESP8266      |
