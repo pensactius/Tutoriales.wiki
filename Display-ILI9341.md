@@ -195,57 +195,57 @@ El ejemplo anterior es muy básico pero la librería *Adafruit GFX* permite much
 A continuación se muestra un pequeño resumen de los comandos de la API que más se suelen usar:
 
 ```C++
-///////////////////////////////////////////////////////////////////
-// Dibuja píxel individual
-///////////////////////////////////////////////////////////////////
+/**
+ * Dibuja píxel individual
+ */
 void drawPixel(int16_t x, int16_t y, uint16_t color);
 
-///////////////////////////////////////////////////////////////////
-// Borra pantalla
-///////////////////////////////////////////////////////////////////
+/**
+ * Borra pantalla
+ */
 void fillScreen(uint16_t color);
 
-///////////////////////////////////////////////////////////////////
-// Líneas
-///////////////////////////////////////////////////////////////////
+/**
+ * Líneas
+ */
 void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t color)
 void drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 void drawFastHLine(int16_t x, int16_t y, int16_t w, uint16_t color);
 
-///////////////////////////////////////////////////////////////////
-// Rectángulos
-///////////////////////////////////////////////////////////////////
+/**
+ * Rectángulos
+ */
 void drawRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t color);
 void fillRect(int16_t x0, int16_t y0, int16_t w, int16_t h, uint16_t color);
 
-///////////////////////////////////////////////////////////////////
-// Círculos
-///////////////////////////////////////////////////////////////////
+/**
+ * Círculos
+ */
 void drawCircle(int16_t x, int16_t y, int16_t r, uint16_t color);
 void fillCircle(int16_t x, int16_t y, int16_t r, uint16_t color);
 
-///////////////////////////////////////////////////////////////////
-// Rectángulos Redondeados
-///////////////////////////////////////////////////////////////////
+/**
+ * Rectángulos Redondeados
+ */
 void drawRoundRect(int16_t x, int16_t y, int16_t w, int16_t h, int16_t radius, uint16_t color);
 void fillRoundRect(uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t radius, uint16_t color);
 
-///////////////////////////////////////////////////////////////////
-// Triángulos
-///////////////////////////////////////////////////////////////////
+/**
+ * Triángulos
+ */
 void drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color);
 void fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color);
 
-///////////////////////////////////////////////////////////////////
-// Textos y caracteres
-//
-// Para escrbir un único caracter se puede usar drawChar
-//
-// Para escribir textos más amplios se usa la función de Arduino
-// print/println, precedida de la variable objeto que controla
-// la pantalla. El tamaño, color y posición se pueden configurar
-// previamente usando las funciones mostradas.
-///////////////////////////////////////////////////////////////////
+/**
+ * Textos y caracteres
+ *
+ * Para escrbir un único caracter se puede usar drawChar
+ *
+ * Para escribir textos más amplios se usa la función de Arduino
+ * print/println, precedida de la variable objeto que controla
+ * la pantalla. El tamaño, color y posición se pueden configurar
+ * previamente usando las funciones mostradas.
+ */
 void drawChar(uint16_t x, uint16_t y, char c, uint16_t color, uint16_t bg, uint8_t size);
 void setCursor(int16_t x0, int16_t y0);
 void setTextColor(uint16_t color);
@@ -253,10 +253,10 @@ void setTextColor(uint16_t color, uint16_t backgroundcolor);
 void setTextSize(uint8_t size);
 void setTextWrap(boolean w);
 
-///////////////////////////////////////////////////////////////////
-// Rotar pantalla
-//    rotation: 0, 1, 2, 3
-///////////////////////////////////////////////////////////////////
+/**
+ * Rotar pantalla
+ *    rotation: 0, 1, 2, 3
+ */
 void setRotation(uint8_t rotation);
 ```
 
