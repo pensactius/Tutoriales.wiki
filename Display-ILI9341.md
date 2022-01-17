@@ -188,12 +188,6 @@ El ejemplo anterior es muy básico pero la librería *Adafruit GFX* permite much
 
 A continuación se muestra un pequeño resumen de los comandos de la API que más se suelen usar:
 
-## Resumen de la API Adafruit GFX
-
-El ejemplo anterior es muy básico pero la librería *Adafruit GFX* permite muchas opciones como dibujar figuras geométricas, imágenes etc. Los ejemplos incorporados en la librería son una buena forma de aprender a usarla. El ejemplo *graphicstest* hace uso extensivo de los comandos más usados.
-
-A continuación se muestra un pequeño resumen de los comandos de la API que más se suelen usar:
-
 ```C++
 /**
  * Dibuja píxel individual
