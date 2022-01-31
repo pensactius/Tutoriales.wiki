@@ -275,6 +275,12 @@ void setRotation(uint8_t rotation);
 #define ILI9341_PINK 			0xFC18 
 ```
 
+[Conversor RGB a 565](http://www.rinkydinkelectronics.com/calc_rgb565.php)
+
+
+[Fuentes Personalizadas](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts)
+
+
 
 
 ### Bibliografía
