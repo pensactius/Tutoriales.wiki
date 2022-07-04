@@ -1,5 +1,3 @@
-_Información extraída de [DroneBot Workshop](https://dronebotworkshop.com/esp32-intro/)_
-
 # Introducción
 Cuando pensamos en una placa basada en microcontrolador para nuestros proyectos lo primero que pensamos es en usar Arduino. Es sencilla de usar, barata y ofrece gran cantidad de E/S digital y analógico.
 
@@ -9,11 +7,17 @@ Arduino ofrece un número considerable de E/S digital y analógico que satisface
 
 Es por esto que necesitamos considerar otras placas alternativas a Arduino.
 
-# Introduciendo ESP32
+# Conociendo el chip ESP32
 La gama [ESP32](https://www.espressif.com/en/products/hardware/esp32/overview) es en realidad una serie de microcontroladores producidos por Espressif Systems en Shangai. Hay disponibles varios módulos basados en ESP32 de coste muy bajo.
 
-En la figura podemos encontrar el pinout de la placa que veremos: [ESP-WROOM-32](https://es.aliexpress.com/item/4000343057472.html?spm=a2g0s.9042311.0.0.87e463c0axFuLx)
-[![ESP-WROOM-32 pinout](https://components101.com/asset/sites/default/files/component_pin/ESP32-Pinout.png)](https://components101.com/asset/sites/default/files/component_pin/ESP32-Pinout.png)
+En la figura podemos encontrar el pinout del chip ESP-WROOM-32. Este pinout se refiere al chip en "bruto" y es útil si vas a montarte una placa propia o como referencia general para cualquier placa basada en el chip ESP-WROOM-32.
+
+![ESP-WROOM-32 chip pinout](https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2018/08/esp32-pinout-chip-ESP-WROOM-32.png?quality=100&strip=all&ssl=1)
+
+>
+> NOTA:
+> No todos los pines están accesibles en todas las placas de desarrollo, pero la funcionalidad concreta de cada pin sí que es la misma en todas las placas.
+>
 
 El ESP32 es una actualización del chip [ESP8266](https://www.espressif.com/en/products/hardware/esp8266ex/overview) (usado en placas como la Wemos [D1 mini](../../../Wemos-D1-mini/wiki)). El ESP32 introduce una serie de mejoras respecto al ESP8266. Ofrece tanto Bluetooth BLE (Bluetooth Low Energy) como WiFi (el 8266 sólo tiene WiFi). Es más rápido y de doble núcleo. Es capaz de operar en modo potencia-ultra-baja, lo que le permite consumir muy poca batería.
 
@@ -30,7 +34,10 @@ Otras características del módulo ESP32:
 * Sensor integrado efecto HAL (sensor de campo magnético)
 * Pre-amplificador analógico de potencia-ultra-baja
 
-Hay que tener en cuenta que algunos pines del ESP32 comparten las funcionalidades anteriormente mencionadas, así que no todas ellas están disponibles simultáneamente.
+El ADC (conversor analógico-digital) y el DAC (conversor digital-analógico) están asignados a pines específicos del chip. Pero, si se desea, se puede cambiar qué pines están asociados a las funcionalidades de UART, I2C, SPI, PWM, etc – lo único que hay que hacer es asignarlas en el código del programa. Esto es posible gracias a una característica que tiene el chip ESP32 llamada *multiplexación*.
+
+Aunque se pueden asignar las funcionalidades de los pines por software, hay pines asignados por defecto, como se muestra en la siguiente figura (esta es un ejemplo de la placa esp32 devkitC v4 con 38 pines - la nomenclatura exacta y su lugar puede variar dependiendo del vendedor y modelo de placa).
+![ESP32-DEVKITC-V4](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/_images/esp32-devkitC-v4-pinout.png)
 
 # Módulos ESP32
 Hay una gran variedad de módulos basados en el chip ESP32, de la misma forma que hay varios módulos Arduino basados en chip AVR (Arduino UNO, nano, etc.).
@@ -129,3 +136,11 @@ Cuando el programa termine de subirse a la placa puede que necesites pulsar el b
 En el caso de la placa que estamos usando no ha sido necesario ninguno de los pasos anteriores. Al igual que con un Arduino normal, el programa se compila y sube automáticamente en cuanto pulsamos *Subir*, así que depende de la placa que sea necesario o no.
 
 Si todo ha ido bien, deberías ver el LED parpadear y por el monitor serie deberías ver los mensajes "ENCENDIDO", "APAGADO" alternando, según el estado del LED.
+
+## Bibliografía 
+
+*DroneBot Workshop*. [Getting started with ESP32](https://dronebotworkshop.com/esp32-intro/)
+
+*Espressif*. [ESP32-DevKitC V4 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html)
+
+*Random Nerd Tutorials*. [ESP32 Pinout Reference: Which GPIO pins should you use?](https://randomnerdtutorials.com/esp32-pinout-reference-gpios/)
