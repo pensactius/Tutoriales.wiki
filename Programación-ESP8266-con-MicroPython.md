@@ -121,7 +121,7 @@ python -m esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 write_flash -z 
 
 Probablemente deberás cambiar el "puerto" dependiendo del puerto USB al que hayas conectado la placa y el Sistema Operativo (en Windows será algo como **COM3** o **COM4**, etc.). También puede que debas reducir la velocidad de transferencia "--baud" si obtienes errores al cargar el firmware (i.e. reducir a 115200). El nombre y ruta del archivo de firmware también debe coincidir con el que tengas.
 
-# Instalación del Editor Thonny Python
+# Instalación del Editor Thonny IDE
 
 La forma más sencilla de comenzar a programar en MicroPython con la placa ESP8266 o ESP32 es usando el editor Thonny IDE. Aunque hay otras maneras de programar en MicroPython, mi experiencia con Thonny IDE ha sido de las más fáciles para comenzar.
 
