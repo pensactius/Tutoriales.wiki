@@ -163,7 +163,7 @@ Si lo instalas así es probable que no aparezca ningún icono de aplicación. La
 
 Entonces debería abrirse la aplicación Thonny IDE.
 
-# Comprobación de la Instalación
+# Configuración para ESP8266/ESP32
 
 **Importante:** antes de comprobar la instalación, la placa ESP8266/ESP32 debe tener el _firmware_ de MicroPython ya instalado como se ha [explicado anteriormente](https://github.com/pensactius/Tutoriales/wiki/Programaci%C3%B3n-ESP8266-con-MicroPython/#cargar-el-firmware).
 ***
