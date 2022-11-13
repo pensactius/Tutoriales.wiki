@@ -70,8 +70,6 @@ Algunas placas con una configuración particular de FlashROM (e.g. algunas varia
 
 `esptool.py --port /dev/ttyUSB0 --baud 460800 write_flash --flash_size=detect -fm dout 0 esp8266-20200911-v1.13.bin`
 
-Fíjate que en este caso la opción ```--flash_size=detect``` no lleva el 0.
-
 Es posible que no reconozca directamente el comando `esptool.py`. Si es así, prueba a ejecutar los comandos anteriores de la siguiente manera:
 
 ```sh
